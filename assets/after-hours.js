@@ -38,7 +38,15 @@ function renderAccountHeader(){
 }
 function accountGo(page,view){modal.close();if(view)state.larp.profileView=view;go(page)}
 function accountMenu(){openModal(`<span class="eyebrow">YOUR CORNER</span><h2>${esc(state.profile.name)}</h2><p class="panel-note">${esc(activeTitle())}</p><div class="account-menu">${state.role==='worker'?`<button onclick="accountGo('profile','preferences')">${icon('user')} Profile, skills & availability</button><button onclick="accountGo('profile','achievements')">${icon('spark')} Achievements</button><button onclick="accountGo('backstage')">${icon('heart')} Backstage membership <small>${state.backstage.active?'Demo active':'Explore'}</small></button><button onclick="accountGo('payday')">${icon('chart')} Payday Lab</button>`:''}<button onclick="toggleTheme();accountMenu()">${icon(currentTheme()==='light'?'sun':'moon')} Appearance <small>${currentTheme()==='light'?'Light':'Dark'}</small></button><button onclick="glass.toggle();accountMenu()" aria-pressed="${glass.enabled()}" ${glass.systemSolid()?'disabled':''}>${icon('cards')} Glass effects <small>${glass.systemSolid()?'Off in system settings':glass.enabled()?'On':'Off'}</small></button><button onclick="notificationSettings()">${icon('chat')} Notification preferences</button><button onclick="demoSettings()">${icon('sliders')} Demo controls</button></div>`)}
+function togglePreviews(button) {
+  state.replyPreviews=!noticeStack.enabled();
+  if (!state.replyPreviews) {noticeStack.clear();noticeStack.sync()}
+  button.setAttribute('aria-checked',String(state.replyPreviews));
+  button.textContent='Reply previews '+(state.replyPreviews?'on':'off');
+  persist();
+}
 function toggleInboxDot(button){
+  state.replyPreviews=noticeStack.enabled();
   state.inboxDot=state.inboxDot===false;
   button.setAttribute('aria-checked',String(state.inboxDot));
   button.textContent='Inbox dot '+(state.inboxDot?'on':'off');
@@ -46,7 +54,8 @@ function toggleInboxDot(button){
   renderAccountHeader();
 }
 function notificationSettings(){openModal(`<h2>Notification preferences</h2>
-  <p>Replies go straight to your inbox. A small dot marks unread decisions until you open it.</p>
+  <p>New replies stack together. Tap the stack to read them. Your inbox keeps every decision, even with previews off.</p>
+  <button class="button light full" style="margin-bottom:10px" role="switch" aria-label="Show reply previews" aria-checked="${noticeStack.enabled()}" onclick="togglePreviews(this)">Reply previews ${noticeStack.enabled()?'on':'off'}</button>
   <button class="button light full" style="margin-bottom:10px" role="switch" aria-label="Show inbox dot" aria-checked="${state.inboxDot!==false}" onclick="toggleInboxDot(this)">Inbox dot ${state.inboxDot===false?'off':'on'}</button>
   <button class="button full" role="switch" aria-checked="${state.backstage.alerts}" onclick="state.backstage.alerts=!state.backstage.alerts;persist();notificationSettings()">Backstage demo alerts: ${state.backstage.alerts?'on':'off'}</button><p class="panel-note">In-app demo only. No push messages or emails are sent.</p><button class="text-button" onclick="accountMenu()">← Back to your profile menu</button>`)}
 function demoSettings(){openModal(`<h2>Demo controls</h2><p>Try both sides of a shift, or start fresh.</p><div class="account-menu"><button onclick="modal.close();setRole('${state.role==='worker'?'employer':'worker'}')">Switch to ${state.role==='worker'?'employer':'worker'}</button><button onclick="modal.close();setRole('worker');go('larp');document.querySelector('.larp-admin').open=true;document.querySelector('.larp-admin').scrollIntoView()">Adjust LARP points</button><button onclick="modal.close();openOnboarding()">Replay intro</button><button onclick="demoNotice()">Privacy &amp; feedback</button><button onclick="resetDialog()">Reset all demo data</button></div>`)}
