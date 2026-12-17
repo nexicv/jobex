@@ -26,19 +26,29 @@ function renderAccountHeader(){
   worker.setAttribute('aria-label','Demo role: looking for work');employer.setAttribute('aria-label','Demo role: hiring');
   let host=document.getElementById('accountActions');
   if(!host){host=document.createElement('div');host.id='accountActions';document.querySelector('header').appendChild(host)}
-  const updates=Array.isArray(state.inbox)?state.inbox.filter(n=>!n.seen).length:0;
+  const updates=state.inboxDot!==false && Array.isArray(state.inbox)?state.inbox.filter(n=>!n.seen).length:0;
   if(!host.firstElementChild){
     host.innerHTML=`<button class="account-inbox optical" onclick="go('matches')">${icon('chat')}<span class="account-dot" hidden></span></button><button class="account-avatar" aria-label="Open profile and settings" aria-haspopup="dialog" onclick="accountMenu()"></button>`;
   }
   const inbox=host.querySelector('.account-inbox');
   inbox.hidden=state.role!=='worker';
-  inbox.setAttribute('aria-label',updates?'Inbox, '+updates+' new updates':'Inbox');
+  inbox.setAttribute('aria-label',updates?'Inbox, '+updates+(updates===1?' new update':' new updates'):'Inbox');
   inbox.querySelector('.account-dot').hidden=!updates;
   host.querySelector('.account-avatar').textContent=initials(state.profile.name);
 }
 function accountGo(page,view){modal.close();if(view)state.larp.profileView=view;go(page)}
 function accountMenu(){openModal(`<span class="eyebrow">YOUR CORNER</span><h2>${esc(state.profile.name)}</h2><p class="panel-note">${esc(activeTitle())}</p><div class="account-menu">${state.role==='worker'?`<button onclick="accountGo('profile','preferences')">${icon('user')} Profile, skills & availability</button><button onclick="accountGo('profile','achievements')">${icon('spark')} Achievements</button><button onclick="accountGo('backstage')">${icon('heart')} Backstage membership <small>${state.backstage.active?'Demo active':'Explore'}</small></button><button onclick="accountGo('payday')">${icon('chart')} Payday Lab</button>`:''}<button onclick="toggleTheme();accountMenu()">${icon(currentTheme()==='light'?'sun':'moon')} Appearance <small>${currentTheme()==='light'?'Light':'Dark'}</small></button><button onclick="glass.toggle();accountMenu()" aria-pressed="${glass.enabled()}" ${glass.systemSolid()?'disabled':''}>${icon('cards')} Glass effects <small>${glass.systemSolid()?'Off in system settings':glass.enabled()?'On':'Off'}</small></button><button onclick="notificationSettings()">${icon('chat')} Notification preferences</button><button onclick="demoSettings()">${icon('sliders')} Demo controls</button></div>`)}
-function notificationSettings(){openModal(`<h2>Notification preferences</h2><p>Application decisions appear in your inbox. Backstage drop previews can be switched on or off below.</p><button class="button full" role="switch" aria-checked="${state.backstage.alerts}" onclick="state.backstage.alerts=!state.backstage.alerts;persist();notificationSettings()">Backstage demo alerts: ${state.backstage.alerts?'on':'off'}</button><p class="panel-note">In-app demo only. No push messages or emails are sent.</p><button class="text-button" onclick="accountMenu()">← Back to your profile menu</button>`)}
+function toggleInboxDot(button){
+  state.inboxDot=state.inboxDot===false;
+  button.setAttribute('aria-checked',String(state.inboxDot));
+  button.textContent='Inbox dot '+(state.inboxDot?'on':'off');
+  persist();
+  renderAccountHeader();
+}
+function notificationSettings(){openModal(`<h2>Notification preferences</h2>
+  <p>Replies go straight to your inbox. A small dot marks unread decisions until you open it.</p>
+  <button class="button light full" style="margin-bottom:10px" role="switch" aria-label="Show inbox dot" aria-checked="${state.inboxDot!==false}" onclick="toggleInboxDot(this)">Inbox dot ${state.inboxDot===false?'off':'on'}</button>
+  <button class="button full" role="switch" aria-checked="${state.backstage.alerts}" onclick="state.backstage.alerts=!state.backstage.alerts;persist();notificationSettings()">Backstage demo alerts: ${state.backstage.alerts?'on':'off'}</button><p class="panel-note">In-app demo only. No push messages or emails are sent.</p><button class="text-button" onclick="accountMenu()">← Back to your profile menu</button>`)}
 function demoSettings(){openModal(`<h2>Demo controls</h2><p>Try both sides of a shift, or start fresh.</p><div class="account-menu"><button onclick="modal.close();setRole('${state.role==='worker'?'employer':'worker'}')">Switch to ${state.role==='worker'?'employer':'worker'}</button><button onclick="modal.close();setRole('worker');go('larp');document.querySelector('.larp-admin').open=true;document.querySelector('.larp-admin').scrollIntoView()">Adjust LARP points</button><button onclick="modal.close();openOnboarding()">Replay intro</button><button onclick="demoNotice()">Privacy &amp; feedback</button><button onclick="resetDialog()">Reset all demo data</button></div>`)}
 function socialFilter(value){
   if(state.social.filter===value)return;

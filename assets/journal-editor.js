@@ -15,7 +15,6 @@ function journalToggleSave(id,button) {
     button.setAttribute('aria-label',save?'Remove saved post':'Save post');
     button.title=save?'Remove saved post':'Save post';
   }
-  toast(save?'Post saved.':'Removed from Saved.');
 }
 
 function journalPublished(id) { return state.social.posts.find(p=>p.jobId===id) }

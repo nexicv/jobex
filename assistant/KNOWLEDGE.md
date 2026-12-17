@@ -44,7 +44,7 @@ The header switch has two roles. Both are played by the same person in the same 
 | `completed` | Shift completed | Both sides leave a 1–5 star rating. The worker's LARP points come from the employer's rating (see LARP club). |
 | `declined` | Not this time | The company chose someone else. Similar shifts stay in Discover. |
 
-The demo normally replies after about 5–8 seconds in Worker. The request must still be eligible and match at least one required skill for automatic acceptance. Switch to **Hiring** to make the decision yourself. Pending replies resume on returning to Worker. Decisions received while using Larper wait in the inbox until you leave the chat.
+The demo normally replies after about 5–8 seconds in Worker. The request must still be eligible and match at least one required skill for automatic acceptance. Switch to **Hiring** to make the decision yourself. Pending replies resume on returning to Worker. Decisions go straight to the worker inbox. Opening it clears the unread dot. The account menu has a switch for the dot under **Notification preferences**.
 
 Signing is simulated: the agreement is a preview, nothing is legally binding, and no money moves.
 
