@@ -229,32 +229,7 @@ main:has(.deck){max-width:none;padding:22px 40px 20px}
 .deck-ghost{border-color:var(--line)}
 @media(prefers-reduced-motion:reduce){.deck-card,.deck-art>svg{transition:none}.deck-card.enter{animation:none}}
 </style><style id="notifications">
-/* Notifications (bottom right) */
-#notices{position:fixed;right:24px;bottom:24px;z-index:30;display:flex;flex-direction:column;gap:10px;width:min(380px,calc(100vw - 32px));pointer-events:none}
-.notice{pointer-events:auto;position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:16px 14px 18px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 50px var(--sh-strong),0 2px 6px var(--sh);overflow:hidden;animation:notice-in .45s cubic-bezier(.16,1,.3,1) both}
-.notice.out{animation:notice-out .26s ease-in forwards}
-.notice-mark{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--border);color:var(--ink)}
-.notice-mark .icon{width:18px;height:18px}
-.notice.accepted .notice-mark{background:var(--accent);color:var(--on-accent)}
-.notice.declined .notice-mark{background:var(--danger-bg);color:var(--danger-text)}
-.notice-from{display:flex;justify-content:space-between;gap:10px;margin:0 0 4px;font-size:12px;color:var(--soft)}
-.notice-from span{color:var(--muted)}
-.notice h3{font-size:15px;margin:0 0 4px;letter-spacing:-.01em;text-wrap:balance}
-.notice-body>p:not(.notice-from){margin:0;font-size:13px;line-height:1.5;color:var(--soft);text-wrap:pretty}
-.notice-actions{margin-top:12px}
-.notice-close{align-self:start;background:none;color:var(--muted);padding:2px;border-radius:4px}
-.notice-close:hover{color:var(--ink)}
-.notice-close .icon{width:16px;height:16px}
-.notice-timer{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--line);transform-origin:left;animation:notice-timer 8s linear forwards}
-.notice.accepted .notice-timer{background:var(--accent);animation-duration:11s}
-.notice.declined .notice-timer{background:var(--danger);animation-duration:11s}
-.notice:hover .notice-timer,.notice:focus-within .notice-timer{animation-play-state:paused}
 .badge.red{background:var(--danger-bg);color:var(--danger-text)}
-@keyframes notice-in{from{opacity:0;transform:translateY(18px) scale(.98)}}
-@keyframes notice-out{to{opacity:0;transform:translateX(24px)}}
-@keyframes notice-timer{to{transform:scaleX(0)}}
-@media(max-width:720px){#notices{right:16px;bottom:calc(88px + env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){.notice,.notice.out{animation:none}.notice-timer{animation-duration:12s}}
 </style>
 <style id="phone">
 /* Phone overrides only: keep desktop and the assistant integration independent. */
@@ -284,8 +259,6 @@ main:has(.deck){max-width:none;padding:22px 40px 20px}
  .ob-lead{font-size:15px;margin-bottom:22px}.ob-actions{display:grid;grid-template-columns:1fr}.ob-actions .button{width:100%;min-height:48px}
  .ob-visual{overflow:hidden;padding:16px 0}.ob-fan{width:180px;height:250px}.ob-mini.m0{transform:translate(-52px,16px) rotate(-9deg)}.ob-mini.m1{transform:translate(52px,16px) rotate(9deg)}.ob-fan:hover .m0{transform:translate(-52px,16px) rotate(-9deg)}.ob-fan:hover .m1{transform:translate(52px,16px) rotate(9deg)}.ob-fan:hover .m2{transform:translate(0,-10px) rotate(-1deg)}
  .ob-mini-body{padding:12px}.ob-mini-body b{font-size:19px}.ob-grid2{grid-template-columns:1fr;gap:0}.ob-label{margin-top:18px}.ob-input{font-size:16px}.ob-profile{padding:22px}.ob-profile h2{font-size:36px}.ob-row{gap:12px}.ob-row strong{font-size:25px}.ob-foot{gap:12px}.ob-foot .ob-cta{padding:14px 16px}
- #notices{left:12px;right:12px;width:auto;bottom:calc(86px + env(safe-area-inset-bottom));max-height:calc(100dvh - 220px);overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
- .notice{grid-template-columns:28px minmax(0,1fr) 44px;gap:8px;padding:12px 8px 14px 12px;flex-shrink:0}.notice-mark{width:28px;height:28px}.notice-close{width:44px;height:44px;display:grid;place-items:center}.notice-from{flex-wrap:wrap;gap:4px}.notice h3,.notice-body p{overflow-wrap:anywhere}.notice-actions .button{min-height:44px}
  dialog{width:calc(100% - 24px);max-width:calc(100% - 24px);max-height:calc(100dvh - 32px);padding:20px;overflow-y:auto}dialog h2{overflow-wrap:anywhere}.close{min-width:44px;min-height:44px}
  .larp-hero{padding:24px 20px}.larp-hero h1{font-size:34px;overflow-wrap:anywhere}.profile-grid{min-width:0}.profile-grid>*{min-width:0}.request-row>div{min-width:0}.request-row p{overflow-wrap:anywhere}.request-row>.button{width:100%}
  .rating-buttons{gap:8px;flex-wrap:nowrap}.rating-buttons button{flex:1;min-width:0;max-width:52px;min-height:52px}.rating-celebration{padding:8px 0}.rating-celebration h2{font-size:27px}
@@ -324,7 +297,7 @@ main:has(.deck){max-width:none;padding:22px 40px 20px}
   <button class="logo brand-lockup" aria-label="LARPd home" onclick="go(state.role==='worker'?'discover':'overview')"><span class="brand-logo-image"></span></button>
   <nav class="nav optical" id="nav" aria-label="Primary navigation"></nav>
   <div class="top-actions"><div class="role-toggle optical" aria-label="Choose demo role"><button id="workerRole" onclick="setRole('worker')">I'm looking for work</button><button id="employerRole" onclick="setRole('employer')">I'm hiring</button></div><button class="button light small theme-toggle" id="themeToggle" onclick="toggleTheme()"></button></div></header>
-<main id="main" tabindex="-1"></main></section></div><nav id="mobileNav" class="mobile-nav optical" aria-label="Mobile navigation"></nav><dialog id="modal"></dialog><div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+<main id="main" tabindex="-1"></main></section></div><nav id="mobileNav" class="mobile-nav optical" aria-label="Mobile navigation"></nav><dialog id="modal"></dialog><span id="shiftStatus" class="shift-status" role="status"></span><div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 <script src="assets/field-dream-board.js"></script><script src="assets/field-planner.js"></script><script src="assets/field-scene.js"></script><script src="assets/field-passport.js"></script>
 <script src="assets/field-edition.js"></script><script src="assistant/workflows.js"></script>
 <script>
@@ -341,7 +314,7 @@ Object.assign(I,{
   book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'
 });
 const dayOffset=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};const initialJobs=[{id:1,title:'Barista for a day',company:'MOKO Coffee',category:'Hospitality',rate:35,date:dayOffset(0),start:'08:00',end:'16:00',area:'Mokotów, Warsaw',commute:12,requirements:['Coffee making','Customer service'],description:'Help our friendly café team through the morning rush. Prepare coffees, welcome customers, and keep the counter looking good.',urgent:true,scene:'cafe'},{id:2,title:'Event crew wanted',company:'Studio Praga',category:'Events',rate:38,date:dayOffset(1),start:'15:00',end:'23:00',area:'Praga, Warsaw',commute:24,requirements:['Teamwork','Event setup'],description:'Help set up a local design event, welcome guests, and support the team through the evening.',urgent:false,scene:'event'},{id:3,title:'A fresh retail shift',company:'Form & Field',category:'Retail',rate:33,date:dayOffset(0),start:'10:00',end:'18:00',area:'Śródmieście, Warsaw',commute:18,requirements:['Customer service','Stock handling'],description:'Join a small homewares store for a busy Friday. Help customers, refresh the displays, and organise new arrivals.',urgent:true,scene:'retail'}];
-const seed=()=>({role:'worker',page:'discover',filter:'All shifts',jobs:JSON.parse(JSON.stringify(initialJobs)),skipped:[],saved:[],applications:[],profile:{name:'Alex Kowalski',available:true,minRate:30,maxCommute:30,skills:['Coffee making','Customer service','Teamwork'],days:[dayOffset(0),dayOffset(1)],start:'07:00',end:'23:00'},draft:null,sessionStart:Date.now()});let state=seed();try{const v=JSON.parse(localStorage.getItem('larpd-glass-v1') ?? localStorage.getItem('larpd-motion-v1') ?? localStorage.getItem('larpd-journal-v1') ?? localStorage.getItem('larpd-field-v1') ?? localStorage.getItem('jobex-v1'));if(v?.jobs&&v?.profile)state=v}catch{}let toastTimer;const main=document.getElementById('main'),modal=document.getElementById('modal');function persist(){try{localStorage.setItem('larpd-glass-v1',JSON.stringify(state))}catch{}}function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,3800)}function job(id){return state.jobs.find(j=>j.id===id)}function application(id){return state.applications.find(a=>a.jobId===id)}function hours(j){return (minutes(j.end)-minutes(j.start))/60}function minutes(t){const [h,m]=t.split(':').map(Number);return h*60+m}function earnings(j){return (hours(j)*j.rate).toFixed(0)}function day(d){return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}function fit(j,p=state.profile){let skills=j.requirements.filter(s=>p.skills.includes(s));const hours=windowFor(p,j.date);let available=p.available&&j.date>=dayOffset(0)&&p.days.includes(j.date)&&minutes(j.start)>=minutes(hours.start)&&minutes(j.end)<=minutes(hours.end);let travel=j.commute<=p.maxCommute;let pay=j.rate>=p.minRate;let conflict=(p===state.profile||p.initial==='AK')&&state.applications.some(a=>(a.status==='signed'||a.status==='completed')&&a.jobId!==j.id&&job(a.jobId)?.date===j.date&&minutes(j.start)<minutes(job(a.jobId).end)&&minutes(j.end)>minutes(job(a.jobId).start));return {skills,available,travel,pay,conflict,score:Math.round((skills.length/Math.max(1,j.requirements.length))*45+(available?25:0)+(travel?20:0)+(pay?10:0)),eligible:available&&travel&&pay&&!conflict}}
+const seed=()=>({role:'worker',page:'discover',filter:'All shifts',jobs:JSON.parse(JSON.stringify(initialJobs)),skipped:[],saved:[],applications:[],profile:{name:'Alex Kowalski',available:true,minRate:30,maxCommute:30,skills:['Coffee making','Customer service','Teamwork'],days:[dayOffset(0),dayOffset(1)],start:'07:00',end:'23:00'},draft:null,sessionStart:Date.now()});let state=seed();try{const v=JSON.parse(localStorage.getItem('larpd-glass-v1') ?? localStorage.getItem('larpd-motion-v1') ?? localStorage.getItem('larpd-journal-v1') ?? localStorage.getItem('larpd-field-v1') ?? localStorage.getItem('jobex-v1'));if(v?.jobs&&v?.profile)state=v}catch{}let toastTimer;const main=document.getElementById('main'),modal=document.getElementById('modal');function persist(){try{localStorage.setItem('larpd-glass-v1',JSON.stringify(state))}catch{}}function toast(t){const el=document.getElementById('toast');el.textContent=t;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,t.length>65?3800:2200)}function job(id){return state.jobs.find(j=>j.id===id)}function application(id){return state.applications.find(a=>a.jobId===id)}function hours(j){return (minutes(j.end)-minutes(j.start))/60}function minutes(t){const [h,m]=t.split(':').map(Number);return h*60+m}function earnings(j){return (hours(j)*j.rate).toFixed(0)}function day(d){return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}function fit(j,p=state.profile){let skills=j.requirements.filter(s=>p.skills.includes(s));const hours=windowFor(p,j.date);let available=p.available&&j.date>=dayOffset(0)&&p.days.includes(j.date)&&minutes(j.start)>=minutes(hours.start)&&minutes(j.end)<=minutes(hours.end);let travel=j.commute<=p.maxCommute;let pay=j.rate>=p.minRate;let conflict=(p===state.profile||p.initial==='AK')&&state.applications.some(a=>(a.status==='signed'||a.status==='completed')&&a.jobId!==j.id&&job(a.jobId)?.date===j.date&&minutes(j.start)<minutes(job(a.jobId).end)&&minutes(j.end)>minutes(job(a.jobId).start));return {skills,available,travel,pay,conflict,score:Math.round((skills.length/Math.max(1,j.requirements.length))*45+(available?25:0)+(travel?20:0)+(pay?10:0)),eligible:available&&travel&&pay&&!conflict}}
 function scene(type){let art=type==='cafe'?`<rect width="600" height="250" fill="#b6a28d"/><rect x="30" width="210" height="200" fill="#d9e5de"/><path d="M30 70h210M30 140h210M100 0v200M170 0v200" stroke="#556e62" stroke-width="8"/><path d="M0 170L300 0h120L80 250H0" fill="#fff3d32b"/><rect x="290" y="65" width="260" height="12" fill="#694c39"/><rect x="305" y="25" width="27" height="40" rx="3" fill="#7c654b"/><rect x="345" y="36" width="30" height="29" rx="3" fill="#e5d0ac"/><path d="M425 65V28q20-22 35 0v37" fill="#798967"/><rect x="468" y="23" width="55" height="42" rx="3" fill="#a87953"/><rect x="280" y="105" width="180" height="70" rx="8" fill="#3a4c44"/><rect x="291" y="114" width="158" height="20" rx="3" fill="#9eaaa0"/><circle cx="315" cy="124" r="5" fill="#e1cf99"/><path d="M340 140v16m35-16v16m35-16v16" stroke="#bdc2b4" stroke-width="7"/><rect x="330" y="157" width="25" height="18" rx="4" fill="#f0e7cf"/><rect x="365" y="157" width="25" height="18" rx="4" fill="#f0e7cf"/><rect y="179" width="600" height="20" fill="#77543c"/><rect y="199" width="600" height="51" fill="#9c7756"/><path d="M0 208h600M50 199v51m80-51v51m80-51v51m80-51v51m80-51v51m80-51v51m80-51v51" stroke="#805e45" stroke-width="2"/><ellipse cx="136" cy="174" rx="45" ry="8" fill="#92704d"/><path d="M108 135h55v35q-25 14-55 0z" fill="#eee3ca"/><path d="M163 140h8q20 12 0 23h-8" fill="none" stroke="#eee3ca" stroke-width="7"/><path d="M126 125q-12-15 2-30m20 30q-12-15 2-30" stroke="#eee3ca99" stroke-width="4" fill="none"/><rect x="510" y="142" width="35" height="37" fill="#bf986d"/><path d="M528 145v-36m0 17q-40-25-32-40 28-4 32 40m0-9q32-27 40-12-4 26-40 26" fill="#617a52" stroke="#617a52" stroke-width="4"/>` : type==='event'?`<rect width="600" height="250" fill="#3c3559"/><path d="M50 0l120 250H0zM420 0l160 250H320z" fill="#b994ed24"/><rect x="90" y="85" width="420" height="130" rx="8" fill="#65548b"/><path d="M115 110h370v80H115z" fill="#ab92c2"/><text x="300" y="162" font-family="sans-serif" font-weight="bold" font-size="34" text-anchor="middle" fill="#f1e5ff" letter-spacing="7">AFTER HOURS</text><path d="M0 35Q300 100 600 35" stroke="#d9caee" fill="none" stroke-width="2"/><g fill="#f5db92"><circle cx="60" cy="47" r="5"/><circle cx="150" cy="61" r="5"/><circle cx="240" cy="67" r="5"/><circle cx="330" cy="68" r="5"/><circle cx="420" cy="62" r="5"/><circle cx="510" cy="49" r="5"/></g><rect y="215" width="600" height="35" fill="#29263d"/><path d="M45 250v-80h30v80m450 0v-80h30v80" stroke="#191b2c" fill="#191b2c"/>`:`<rect width="600" height="250" fill="#ddd1bc"/><rect x="65" y="30" width="200" height="170" rx="80" fill="#a5b0a1"/><path d="M60 85h210M165 25v180" stroke="#e9e1d3" stroke-width="7"/><path d="M310 65h240m-240 70h240m-240 70h240" stroke="#917456" stroke-width="9"/><g fill="#b77557"><path d="M330 65V40q15-20 30 0v25z"/><path d="M430 135V95h35v40z"/></g><g fill="#f5eddb"><path d="M390 65V28h24v37z"/><path d="M495 65V30h32v35z"/><path d="M335 135V98h45v37z"/><path d="M485 135V99q15-20 30 0v36z"/></g><rect x="330" y="170" width="70" height="30" fill="#9fa688"/><rect x="430" y="169" width="90" height="30" fill="#c1a17c"/><rect y="217" width="600" height="33" fill="#c6af92"/><ellipse cx="160" cy="182" rx="75" ry="13" fill="#b18c64"/><path d="M103 183v67m113-67v67" stroke="#906d4d" stroke-width="9"/><path d="M160 178v-65m0 25q-45-35-50-7 10 30 50 29m0-8q40-40 48-10-10 25-48 25" fill="#5e7656" stroke="#5e7656" stroke-width="5"/>`;return `<svg viewBox="0 0 600 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated ${type==='cafe'?'coffee shop':type==='event'?'event venue':'retail shop'}"><defs><linearGradient id="shade" x2="0" y2="1"><stop offset=".4" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>${art}<rect width="600" height="250" fill="url(#shade)"/></svg>`}
 const menus={worker:[['discover','cards','Discover'],['matches','chat','Connections'],['shifts','calendar','My shifts'],['payday','chart','Payday Lab'],['profile','user','My profile'],['larp','spark','LARP']],employer:[['overview','briefcase','Overview'],['studio','spark','Shift studio'],['candidates','user','Candidates'],['analytics','chart','Insights']]};
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -387,7 +360,11 @@ function renderNavigation(nav,items) {
   }
 }
 function render() {
-  initLarp();initSocial();persist();resumeReplies();
+  initLarp();initSocial();
+  if(state.role==='worker' && state.page==='matches' && Array.isArray(state.inbox)){
+    for(const entry of state.inbox) entry.seen=true;
+  }
+  persist();resumeReplies();
   const items=menus[state.role];
   renderNavigation(document.getElementById('nav'),items);
   renderNavigation(document.getElementById('mobileNav'),items);
@@ -400,15 +377,13 @@ function render() {
   const pageChanged=main.dataset.page!==state.page;
   if(pageChanged)document.getElementById('toast').hidden=true;
   main.dataset.page=state.page;
-  // Decisions stay in the worker inbox while Larper is in use.
-  document.body.classList.toggle('pause-notices',state.role!=='worker'||state.page==='assistant');
   const today=dayOffset(0);
   const expired=state.jobs.length>0 && state.jobs.every(j=>j.date<today);
   main.innerHTML=`${expired?`<div class="demo-expiry" role="status">These sample shifts have expired. <button class="text-button" onclick="resetDialog()">Review reset options</button></div>`:''}
     <div class="page-body${pageChanged?' page-arrive':''}">${screen()}</div>
     <div class="bottom-strip"><span>University demo · Fictional shifts and employers · Use sample data only</span>
       <button class="text-button" onclick="demoNotice()">Privacy &amp; feedback</button><button class="text-button" onclick="resetDialog()">Reset demo</button></div>`;
-  wireSwipe();flushNotices();renderAccountHeader();window.larpdAssistant?.mount();
+  wireSwipe();renderAccountHeader();window.larpdAssistant?.mount();
   glass.observe(main);
 }
 function assistantPage(){
@@ -431,7 +406,7 @@ function saveJob(id) {
     button.setAttribute('aria-label',(saved?'Unsave':'Save')+' shift');
   }
 }
-function skip(id){if(!state.skipped.includes(id))state.skipped.push(id);render();toast('Shift passed. Use Undo last pass to bring it back.')}function undoPass(){if(!state.skipped.length)return;state.skipped.pop();render();toast('Last passed shift restored')}function apply(id){if(application(id))return;if(!unlocked(job(id)))return toast('Earn more LARP points to unlock this shift.');if(!fit(job(id)).eligible)return toast('This shift no longer fits your availability.');state.applications.push({jobId:id,status:'applied',appliedAt:Date.now(),messages:[],workerRating:0,employerRating:0});render();notify({kind:'sent',jobId:id,title:'Interest sent',body:'The demo simulates a reply in a few seconds. To answer as the employer, switch to Hiring.'})}
+function skip(id){if(!state.skipped.includes(id))state.skipped.push(id);render()}function undoPass(){if(!state.skipped.length)return;state.skipped.pop();render()}function apply(id){if(application(id))return;if(!unlocked(job(id)))return toast('Earn more LARP points to unlock this shift.');if(!fit(job(id)).eligible)return toast('This shift no longer fits your availability.');state.applications.push({jobId:id,status:'applied',appliedAt:Date.now(),messages:[],workerRating:0,employerRating:0});render();document.getElementById('shiftStatus').textContent='Interest sent for '+job(id).title+'. Check your inbox for the reply.'}
 function shiftDirections(j){
   const address = j.address?.trim();
   const destination = address || j.area?.trim();
@@ -470,7 +445,7 @@ function details(id) {
   </article>`);
   glass.expandOffer(modal, id);
 }
-function matches(){return heading('Connections','Inbox','Track applications, agree on the details and sign your shift.')+`<div class="match-grid">${state.applications.length?state.applications.map(a=>matchCard(a)).join(''):empty('Make the first move.','Choose “I’m interested” on a shift to start a connection.',`<button class="button" onclick="go('discover')">Discover shifts ${icon('arrow')}</button>`)}</div>`}const statusText={declined:'Not this time',applied:'Interest sent',matched:'It’s a match',contract:'Contract ready',signed:'Shift confirmed',completed:'Shift completed'};function matchCard(a){let j=job(a.jobId);return `<article class="panel match-card"><img class="match-image" src="${esc(fieldPhoto(j))}" alt=""><span class="badge ${a.status==='applied'?'orange':a.status==='declined'?'red':'green'}">${statusText[a.status]}</span><h3>${esc(j.title)}</h3><p>${esc(j.company)} · ${day(j.date)}<br>${j.start}–${j.end} · ${earnings(j)} zł gross</p><div class="progress"><span style="width:${({declined:0,applied:20,matched:40,contract:60,signed:80,completed:100})[a.status]}%"></span></div><span class="duration">${a.status==='declined'?'This shift was filled. More shifts that fit your week are waiting in Discover.':a.status==='applied'?'Waiting for the employer to review your profile.':a.status==='matched'?'You can now chat and review the shift details.':a.status==='contract'?'Review the demo agreement before signing.':a.status==='signed'?'Both parties have signed the demo agreement.':'Thanks for showing up. Leave mutual feedback.'}</span><div>${a.status==='declined'?`<button class="button light" onclick="go('discover')">Find similar shifts ${icon('arrow')}</button>`:a.status==='applied'?`<button class="button light" onclick="setRole('employer');go('candidates')">Review as employer ${icon('arrow')}</button>`:`<button class="button" onclick="chat(${j.id})">Open conversation ${icon('chat')}</button>`}</div></article>`}
+function matches(){return heading('Connections','Inbox','Track applications, agree on the details and sign your shift.')+`<div class="match-grid">${state.applications.length?state.applications.map(a=>matchCard(a)).join(''):empty('Make the first move.','Choose “I’m interested” on a shift to start a connection.',`<button class="button" onclick="go('discover')">Discover shifts ${icon('arrow')}</button>`)}</div>`}const statusText={declined:'Not this time',applied:'Interest sent',matched:'It’s a match',contract:'Contract ready',signed:'Shift confirmed',completed:'Shift completed'};function matchCard(a){let j=job(a.jobId);return `<article class="panel match-card"><img class="match-image" src="${esc(fieldPhoto(j))}" alt=""><span class="badge ${a.status==='applied'?'orange':a.status==='declined'?'red':'green'}">${statusText[a.status]}</span><h3>${esc(j.title)}</h3><p>${esc(j.company)} · ${day(j.date)}<br>${j.start}–${j.end} · ${earnings(j)} zł gross</p><div class="progress"><span style="width:${({declined:0,applied:20,matched:40,contract:60,signed:80,completed:100})[a.status]}%"></span></div><span class="duration">${a.status==='declined'?'This shift was filled. More shifts that fit your week are waiting in Discover.':a.status==='applied'?'The demo replies in a few seconds. Switch to Hiring to decide yourself.':a.status==='matched'?'You can now chat and review the shift details.':a.status==='contract'?'Review the demo agreement before signing.':a.status==='signed'?'Both parties have signed the demo agreement.':'Thanks for showing up. Leave mutual feedback.'}</span><div>${a.status==='declined'?`<button class="button light" onclick="go('discover')">Find similar shifts ${icon('arrow')}</button>`:a.status==='applied'?`<button class="button light" onclick="setRole('employer');go('candidates')">Review as employer ${icon('arrow')}</button>`:`<button class="button" onclick="chat(${j.id})">Open conversation ${icon('chat')}</button>`}</div></article>`}
 function shifts(){return shiftPassport.page()}
 function profile(){
   if(state.larp.profileView==='achievements')return achievements();
@@ -1039,50 +1014,16 @@ function wireDeck(card) {
 function deckRefine(){openModal(`<span class="eyebrow">DISCOVER</span><h2>Refine shifts</h2>${searchControls().replace('<details','<details open')}${delusionControl('discover')}<div class="panel-head" style="margin-top:6px"><span>${state.profile.available?'Open to a good opportunity':'Taking a break'}</span><button class="switch ${state.profile.available?'on':''}" role="switch" aria-checked="${state.profile.available}" aria-label="Available for shifts" onclick="state.profile.available=!state.profile.available;render();deckRefine()"><span></span></button></div><button class="text-button" onclick="modal.close();go('profile')">Edit availability &amp; skills →</button>`);const form=modal.querySelector('form');if(form){const clear=form.querySelector('button[type="button"]');if(clear)clear.addEventListener('click',()=>{modal.close();(document.getElementById('swipeCard')||main).focus({preventScroll:true})})}}
 document.addEventListener('keydown',e=>{if(state.role!=='worker'||state.page!=='discover'||!matchMedia('(min-width:1000px)').matches||modal.open||document.body.classList.contains('ob-open')||e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;const c=document.getElementById('swipeCard');if(!c || ![c,main,document.body].includes(e.target))return;const id=+c.dataset.job;if(e.key==='ArrowRight'){e.preventDefault();deckDecide(id,'right')}else if(e.key==='ArrowLeft'){e.preventDefault();deckDecide(id,'left')}else if(e.key==='ArrowUp'){e.preventDefault();details(id)}});
 
-/* Notifications: bottom-right pings when a company accepts or declines. Decisions made in the employer view wait until you switch back to the worker. */
-function noticeHost(){let h=document.getElementById('notices');if(!h){h=document.createElement('section');h.id='notices';h.setAttribute('aria-label','Notifications');h.setAttribute('aria-live','polite');document.body.appendChild(h)}return h}
-function notify(n){if(n.kind==='sent'){if(state.role==='worker'&&state.page!=='assistant')showNotice(n);return}if(!Array.isArray(state.inbox))state.inbox=[];state.inbox.push({...n,at:Date.now(),seen:false});state.inbox=state.inbox.slice(-30);persist();flushNotices()}
-function flushNotices(){if(state.role!=='worker'||state.page==='assistant'||!Array.isArray(state.inbox)||document.body.classList.contains('ob-open'))return;const fresh=state.inbox.filter(n=>!n.seen);if(!fresh.length)return;fresh.forEach((n,i)=>{n.seen=true;setTimeout(()=>showNotice(n),i*350)});persist()}
-function notifyDecision(id,kind){const j=job(id);if(!j)return;const more=currentJobs().length;notify(kind==='accepted'?{kind,jobId:id,title:`${j.company} accepted you`,body:`${j.title}, ${day(j.date)}, ${j.start}–${j.end}. Say hello and agree the details in chat.`}:{kind,jobId:id,title:`${j.company} went with someone else`,body:`${j.title} on ${day(j.date)} is filled. ${more?`${more} more ${more===1?'shift fits':'shifts fit'} your week.`:'Try widening your days or commute.'}`})}
-function showNotice(n){const host=noticeHost(),j=job(n.jobId),el=document.createElement('article');el.className='notice '+n.kind;el.setAttribute('role','status');
- const act=n.kind==='accepted'?`<button class="button lime small" data-act="chat">Open chat</button>`:n.kind==='declined'?`<button class="button light small" data-act="discover">Find similar shifts</button>`:'';
- el.innerHTML=`<div class="notice-mark" aria-hidden="true">${icon(n.kind==='accepted'?'check':n.kind==='declined'?'close':'heart')}</div><div class="notice-body"><p class="notice-from">${esc(j?j.company:'LARPd')}<span>just now</span></p><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p>${act?`<div class="notice-actions">${act}</div>`:''}</div><button class="notice-close" aria-label="Dismiss notification">${icon('close')}</button><span class="notice-timer" aria-hidden="true"></span>`;
- // Timing is independent of animation playback, including in reduced-motion mode.
- const bar=el.querySelector('.notice-timer');
- let remaining=n.kind==='sent'?8000:11000,started,timeout,hovered=false;
- bar.style.animationDuration=remaining+'ms';
- const dismiss=()=>{
-   if(el.classList.contains('out'))return;
-   clearTimeout(timeout);
-   el.classList.add('out');
-   const exit=el.getAnimations().find(a=>a.animationName==='notice-out');
-   if(exit)exit.finished.then(()=>el.remove(),()=>el.remove());
-   else el.remove();
- };
- function syncTimer(){
-   if(el.classList.contains('out'))return;
-   const paused=hovered||el.contains(document.activeElement);
-   bar.style.animationPlayState=paused?'paused':'running';
-   if(paused&&timeout!==undefined){
-     clearTimeout(timeout);timeout=undefined;
-     remaining-=performance.now()-started;
-   } else if(!paused&&timeout===undefined){
-     started=performance.now();timeout=setTimeout(dismiss,Math.max(0,remaining));
-   }
- }
- el.addEventListener('pointerenter',e=>{hovered=e.pointerType==='mouse';syncTimer()});
- el.addEventListener('pointerleave',()=>{hovered=false;syncTimer()});
- el.addEventListener('focusin',syncTimer);
- el.addEventListener('focusout',()=>queueMicrotask(syncTimer));
- el.querySelector('.notice-close').onclick=dismiss;
- syncTimer();
- el.querySelector('[data-act]')?.addEventListener('click',e=>{dismiss();if(e.currentTarget.dataset.act==='chat'){go('matches');chat(n.jobId)}else{state.filter='All shifts';go('discover')}});
- host.appendChild(el);while(host.children.length>3)host.firstElementChild.remove()}
+// Keep decisions in the inbox. The application card carries the full result.
+function notifyDecision(jobId,kind) {
+  if(!Array.isArray(state.inbox))state.inbox=[];
+  state.inbox.push({jobId,kind,at:Date.now(),seen:false});
+  state.inbox=state.inbox.slice(-30);
+}
 function companyReply(id){const a=application(id),j=job(id);if(!a||!j||a.status!=='applied'||state.role!=='worker')return;const match=fit(j);if(match.eligible&&match.skills.length){a.status='matched';a.matchedAt=Date.now();a.messages=[{role:'system',text:'You’re matched! Confirm the shift details together, then review the demo agreement.'}];notifyDecision(id,'accepted')}else{a.status='declined';a.declinedAt=Date.now();notifyDecision(id,'declined')}
- persist();
- // Background replies should never erase a draft or interrupt a gesture.
+ // Keep typing, swiping and chatting uninterrupted.
  if(['matches','shifts'].includes(state.page))render();
- else renderAccountHeader();
+ else {persist();renderAccountHeader()}
 }
 const pendingReplies=new Map();
 function scheduleReply(id){
@@ -1095,7 +1036,7 @@ function scheduleReply(id){
 function resumeReplies(){
   if(state.role==='worker')for(const a of state.applications)if(a.status==='applied')scheduleReply(a.jobId)
 }
-function declineWorker(id){const a=application(id);if(!a||a.status!=='applied')return;a.status='declined';a.declinedAt=Date.now();notifyDecision(id,'declined');persist();render();toast(`Declined. ${state.profile.name} will be notified.`)}
+function declineWorker(id){const a=application(id);if(!a||a.status!=='applied')return;a.status='declined';a.declinedAt=Date.now();notifyDecision(id,'declined');persist();render()}
 
 /* Theme toggle: light by default, dark on request; the choice is kept in this browser under larpd-glass-theme (Reset does not clear it). */
 I.sun='M12 4V2 M12 22v-2 M4.9 4.9 3.5 3.5 M20.5 20.5l-1.4-1.4 M4 12H2 M22 12h-2 M4.9 19.1l-1.4 1.4 M20.5 3.5l-1.4 1.4 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0';I.moon='M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z';

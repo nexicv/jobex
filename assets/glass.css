@@ -122,7 +122,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible {outline:3px solid va
   #mobileNav button {height:56px;gap:3px;font-size:11px;line-height:1.12;min-height:44px}
   #mobileNav .icon {height:21px;width:21px}
   #mobileNav:has(button:nth-child(5)) button {font-size:10px}
-  #notices,.toast {bottom:calc(92px + var(--safe-bottom))}
+  .toast {bottom:calc(92px + var(--safe-bottom))}
 }
 @media(max-width:560px) {
   .app-bar .role-toggle {padding:3px;margin:0}
@@ -323,11 +323,11 @@ body:has(#modal[open]) .app-bar {pointer-events:none}
 
 /* Repeated types of action share a silhouette, including the legacy forms. */
 @media screen {
-  :is(#main,#modal) .button:not(.theme-toggle),#notices .button {
+  :is(#main,#modal) .button:not(.theme-toggle) {
     border-radius:28px;min-height:44px;text-transform:none;font:570 14px/1.26 var(--display);
     letter-spacing:-.012em;padding:12px 19px;
   }
-  :is(#main,#modal) .button.small,#notices .button {min-height:38px;font-size:13px;padding:9px 15px}
+  :is(#main,#modal) .button.small {min-height:38px;font-size:13px;padding:9px 15px}
   :is(#main,#modal) .text-button {font:560 13px/1.38 var(--display);letter-spacing:0;text-transform:none}
   #main :is(.panel,.stat,.empty,.larp-job,.job-card,.dream-catalog,.dream-balance,.assistant-panel.assistant-page),
   #modal .panel,#modal .fp-issued {border-radius:22px;border-color:var(--border)}
@@ -356,10 +356,8 @@ body:has(#modal[open]) .app-bar {pointer-events:none}
   #modal:not(:has(.offer-sheet))::backdrop {background:#10082059;backdrop-filter:blur(8px)}
   #modal:has(.offer-sheet)::backdrop {background:#0b081859;backdrop-filter:blur(11px)}
   :root[data-solid] #modal::backdrop {backdrop-filter:none}
-  #notices .notice,.toast {border-radius:22px}
-  .toast {font:540 14px/1.4 var(--display);letter-spacing:0;padding:14px 24px}
-  #notices .notice-mark {border-radius:14px}
-  #notices .notice-close {border-radius:50%}
+  .toast {border-radius:22px}
+  .toast {font:540 13px/1.4 var(--display);letter-spacing:0;padding:10px 16px;width:max-content;pointer-events:none}
   #main .assistant-page .assistant-bubble,#main .assistant-page .assistant-input {font-size:15px;line-height:1.52;border-radius:18px}
   #main .assistant-page .assistant-text {font-size:15px;line-height:1.58}
   #main .assistant-page .assistant-head {padding:18px 22px}
@@ -499,7 +497,6 @@ body:has(#modal[open]) .app-bar {pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0ms!important;scroll-behavior:auto!important}
-  .notice,.notice.out {animation:none!important}
   .opening-visual img,.field-listing:hover img,.field-apply:hover .icon,.field-listing:hover>.icon {transform:none}
   .opening .ob-actions button:hover,.cover-pagination button:hover,.field-discover button:hover {scale:1}
 }
@@ -533,7 +530,6 @@ body:has(#modal[open]) .app-bar {pointer-events:none}
   #main[data-page="assistant"] .bottom-strip {margin-top:calc(96px + var(--safe-bottom))}
 }
 
-body.pause-notices #notices {display:none}
 #main .assistant-panel.assistant-page {min-height:490px}
 #main .assistant-page .assistant-empty {color:var(--ink);font:500 17px/1.48 var(--display);letter-spacing:-.02em;max-width:48ch}
 #main .assistant-page .assistant-note {color:var(--soft);font-size:11px}
@@ -551,3 +547,5 @@ body.pause-notices #notices {display:none}
   #main .assistant-page .assistant-team input {font-size:16px}
   #main .assistant-panel.assistant-page:has(.assistant-team:not([hidden])) {min-height:560px}
 }
+
+.shift-status {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

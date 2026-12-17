@@ -211,7 +211,6 @@
 @media(prefers-reduced-motion:reduce) {
   .opening-visual img,.opening .ob-cta:hover .icon {transform:none}
   :is(.app-bar,.ob-actions,.account-menu,.social-engagement) button:enabled:active {scale:1}
-  .notice .notice-timer {display:none}
 }
 #modal #ratingButtons button {border-radius:16px;transition:background .12s,color .12s}
 #modal #ratingButtons button.selected {background:var(--tint);color:var(--accent-text)}
@@ -224,7 +223,7 @@
 .journal-head h1,.journal-head h1 em,.mp-page-head h1 {letter-spacing:-.055em;word-spacing:.02em}
 #onboard .mp-ob-intro h1,.mp-profile .mp-page-head h1 {letter-spacing:-.05em;word-spacing:.02em}
 @media(min-width:721px) and (max-width:900px) {
-  #notices,.toast {bottom:calc(83px + env(safe-area-inset-bottom))}
+  .toast {bottom:calc(83px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:no-preference) {
   .social-like[aria-pressed=true]:focus .icon,
@@ -313,7 +312,6 @@
   #main .heading h1, #main :is(.larp-hero,.payday-hero) h1 {font-size:clamp(33px,8.5vw,44px)}
   #main :is(.larp-hero,.payday-hero) .eyebrow {line-height:1.5}
 }
-body.ob-open #notices {display:none}
 body.ob-open .toast {z-index:42}
 #main .heading h1 {word-spacing:.05em}
 #onboard .ob-s3 .ob-cta {border-radius:28px;text-transform:none;letter-spacing:-.01em;font:600 14px var(--display)}
