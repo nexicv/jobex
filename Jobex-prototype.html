@@ -128,13 +128,13 @@ body.ob-open{overflow:hidden}
 .ob-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:20px}
 .ob-visual{position:relative;min-height:440px;display:grid;place-items:center}
 .ob-fan{position:relative;width:340px;height:430px}
-.ob-mini{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 40px 80px var(--sh-strong);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.ob-mini{display:flex;flex-direction:column;position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 40px 80px var(--sh-strong);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .ob-mini.m0{transform:translate(-120px,30px) rotate(-11deg)}
 .ob-mini.m1{transform:translate(120px,24px) rotate(9deg)}
 .ob-mini.m2{transform:translate(0,-10px) rotate(-1deg);z-index:2}
 .ob-fan:hover .m0{transform:translate(-170px,40px) rotate(-15deg)}.ob-fan:hover .m1{transform:translate(170px,30px) rotate(13deg)}.ob-fan:hover .m2{transform:translate(0,-24px)}
-.ob-mini-art{height:62%;overflow:hidden}.ob-mini-art svg{width:100%;height:100%;object-fit:cover}
-.ob-mini-body{padding:18px}
+.ob-mini-art{flex:1;min-height:0;overflow:hidden}.ob-mini-art svg{width:100%;height:100%;object-fit:cover}
+.ob-mini-body{flex:none;padding:18px}
 .ob-mini-body span{display:block;font-size:12px;color:var(--muted)}
 .ob-mini-body b{display:block;font-family:var(--display);font-stretch:75%;text-transform:uppercase;font-weight:750;font-size:24px;line-height:1;margin:8px 0 8px}
 .ob-mini-body strong{font-family:var(--display);font-stretch:75%;color:var(--accent-text);font-size:28px;font-weight:750;font-variant-numeric:tabular-nums}
@@ -1953,15 +1953,13 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
     var elapsed = Date.now() - closedInfo.localNow;
     var proxyNow = closedInfo.proxyNow + elapsed;
     var remain = closedInfo.reopen - proxyNow;
-    var offset = closedInfo.proxyNow - closedInfo.localNow;
-    var localWhen = new Date(closedInfo.reopen - offset);
-    var utcWhen = new Date(closedInfo.reopen);
+    var reopening = new Date(closedInfo.reopen);
     if (remain <= 0) {
       refs.closed.textContent = 'The assistant should be back any moment.';
       return;
     }
-    var text = 'The assistant is resting. Try again at ' + two(localWhen.getHours()) + ':' + two(localWhen.getMinutes()) + ' your time (' +
-      two(utcWhen.getUTCHours()) + ':' + two(utcWhen.getUTCMinutes()) + ' UTC), in ' + waitText(remain) + '.';
+    var text = 'The assistant is resting. Try again at ' + two(reopening.getHours()) + ':' + two(reopening.getMinutes()) + ' your time (' +
+      two(reopening.getUTCHours()) + ':' + two(reopening.getUTCMinutes()) + ' UTC), in ' + waitText(remain) + '.';
     refs.closed.textContent = text;
   }
 
