@@ -285,6 +285,13 @@ async fn bad_requests_and_cors() {
     let r = h.http.post(format!("{}/v1/chat", h.url)).json(&json!({ "messages": [] })).send().await.unwrap();
     assert_eq!(r.status(), 400);
 
+    for route in ["chat", "draft"] {
+        let response = h.http.post(format!("{}/v1/{route}", h.url)).header("origin", "https://example.org").json(&json!({})).send().await.unwrap();
+        assert_eq!(response.status(), 403);
+    }
+    assert!(h.fake.bodies.lock().unwrap().is_empty());
+    let health = h.http.get(format!("{}/healthz", h.url)).header("origin", "https://larpd.work").send().await.unwrap();
+    assert_eq!(health.status(), 200);
     let pre = |origin: &'static str| {
         h.http
             .request(reqwest::Method::OPTIONS, format!("{}/v1/chat", h.url))
@@ -293,8 +300,8 @@ async fn bad_requests_and_cors() {
             .header("access-control-request-headers", "content-type,x-jobex-team")
             .send()
     };
-    let ok = pre("https://nexicv.github.io").await.unwrap();
-    assert_eq!(ok.headers().get("access-control-allow-origin").unwrap(), "https://nexicv.github.io");
+    let ok = pre("https://larpd.work").await.unwrap();
+    assert_eq!(ok.headers().get("access-control-allow-origin").unwrap(), "https://larpd.work");
     let no = pre("https://evil.example").await.unwrap();
     assert!(no.headers().get("access-control-allow-origin").is_none());
     assert_eq!(h.http.get(format!("{}/healthz", h.url)).send().await.unwrap().text().await.unwrap(), "ok");

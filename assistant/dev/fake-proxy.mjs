@@ -213,16 +213,17 @@ async function handleInterest(res, messages, continuation) {
     endStream(res);
     return;
   }
-  let answer = 'Interest sent. The company usually replies in a few seconds.';
-  const raw = earlierTool(messages, '"shift_id"');
+  // A cancellation or failure has no shift_id. Never reuse an earlier success.
+  let answer = 'I could not verify whether the demo recorded your interest. Check Connections.';
+  const raw = earlierTool(messages, '');
   if (raw) {
     try {
       const data = JSON.parse(raw);
       if (data.cancelled) answer = 'No problem, I did not send it.';
       else if (typeof data.error === 'string') answer = 'That did not go through: ' + data.error;
-      else if (data.title) answer = 'Interest sent for ' + data.title + '. The company usually replies in a few seconds.';
+      else if (data.ok && data.title) answer = 'Interest recorded for ' + data.title + '. The demo simulates a reply in a few seconds.';
     } catch {
-      answer = 'Interest sent.';
+      // Keep the unverified response.
     }
   }
   send(res, 'status', { label: 'Writing the answer' });

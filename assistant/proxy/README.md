@@ -18,6 +18,9 @@ cargo build --release # target/release/jobex-assistant
 
 ## Configuration
 
+The production example allows only `https://larpd.work`. Use a separate config for development. The API checks supplied Origin headers before processing requests. This browser control does not authenticate clients. Requests without Origin still require rate and spend controls. The rolling spend threshold uses reported costs, so simultaneous requests can exceed it. Restarting clears in-memory limits.
+
+
 Copy `config.example.toml` to `config.toml` and fill `[prices]` from DeepSeek's pricing page; the proxy won't start while a price is 0. Secrets come only from the environment:
 
 | Variable | What it is |
@@ -49,4 +52,4 @@ Bad input (empty, too long, unknown roles) gets HTTP 400 with `{error}`.
 
 ## Server files
 
-`deploy/jobex-assistant.service` (systemd, hardened, 150 MB memory cap) and `deploy/Caddyfile` (HTTPS for `jobex-ai.duckdns.org`). The server steps and approvals are in [../PLAN.md](../PLAN.md#hosting-on-the-milan-vm).
+`deploy/jobex-assistant.service` (systemd, hardened, 150 MB memory cap) and `deploy/Caddyfile` (HTTPS for `api.larpd.work`). The server steps and approvals are in [../PLAN.md](../PLAN.md#hosting-on-the-milan-vm).

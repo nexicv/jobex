@@ -28,6 +28,23 @@ pub fn router(app: Arc<chat::App>) -> Router {
         .route("/v1/chat", post(chat::chat))
         .route("/v1/draft", post(chat::draft))
         .layer(axum::extract::DefaultBodyLimit::max(256 * 1024))
+        // CORS controls response visibility. Reject unexpected browser origins before
+        // running a handler, while keeping originless server clients supported.
+        .layer(axum::middleware::from_fn_with_state(app.clone(), check_origin))
         .layer(cors)
         .with_state(app)
+}
+
+async fn check_origin(
+    axum::extract::State(app): axum::extract::State<Arc<chat::App>>,
+    request: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> Result<axum::response::Response, axum::http::StatusCode> {
+    let mut origins = request.headers().get_all(axum::http::header::ORIGIN).iter();
+    if let Some(origin) = origins.next()
+        && (origins.next().is_some() || !app.cfg.allowed_origins.iter().any(|allowed| origin == allowed.as_str()))
+    {
+        return Err(axum::http::StatusCode::FORBIDDEN);
+    }
+    Ok(next.run(request).await)
 }
