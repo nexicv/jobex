@@ -104,6 +104,7 @@ impl Limiter {
     /// Drop idle IP entries so memory stays flat.
     pub fn sweep(&self, now: Instant) {
         self.ips.lock().unwrap().retain(|_, s| {
+            s.team_fails.retain(|t| now.duration_since(*t) < HOUR);
             s.requests.back().is_some_and(|t| now.duration_since(*t) < DAY) || s.team_blocked_until.is_some_and(|u| now < u) || !s.team_fails.is_empty()
         });
     }
@@ -135,6 +136,18 @@ mod tests {
         let wait = l.spend_wait(t0 + Duration::from_secs(1200)).unwrap();
         assert_eq!(wait, 2400);
         assert!(l.spend_wait(t0 + HOUR).is_none());
+    }
+
+    #[test]
+    fn sweep_forgets_expired_failures() {
+        let l = Limiter::new(100, 100, 5, 1.0);
+        let t = Instant::now();
+        l.team_failed("a", t);
+        l.team_failed("b", t + TEN_MIN);
+        l.sweep(t + HOUR);
+        let ips = l.ips.lock().unwrap();
+        assert!(!ips.contains_key("a"));
+        assert!(ips.contains_key("b"));
     }
 
     #[test]

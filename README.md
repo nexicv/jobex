@@ -56,7 +56,13 @@ Import verification on 5 November 2026 used headless Google Chrome. The main flo
 
 The intro, deck and notification changes were checked manually on 6 November 2026 in Chromium at 1440 × 900 over a local HTTP server: the full intro, dragging and arrow-key decisions, undo, Refine, automatic accept, employer decline and the delayed notification on switching back to the worker, with no console errors. Phone layouts of the new screens have not been designed yet.
 
-The original demo has no build, lint, or test commands. No dependency upgrades or application rewrites were made. Sample shift dates are relative (today, tomorrow, and the day after), so the demo does not go stale; the parser still recognizes a limited set of roles, phrases, and dates. Future work should agree on a small task before changing this baseline.
+The original demo has no build, lint, or test commands. No dependency upgrades or application rewrites were made. New sample shifts use relative dates. Saved sessions keep their original dates. Use Reset to refresh expired samples after reviewing what will be cleared. The parser still recognizes a limited set of roles, phrases, and dates. Future work should agree on a small task before changing this baseline.
+
+## Classroom demo
+
+All employers and opportunities are fictional. Use the [poster](assets/larpd-poster.png) or [story](assets/larpd-story.png) to introduce the prototype. Both QR codes open https://larpd.work/. The Privacy & feedback link explains storage and AI requests and leads to public GitHub issues. Keep personal information out of reports.
+
+Shift details open Google Maps with the address when supplied. Sample listings provide only an approximate area. A missing location disables directions.
 
 ## Hosting
 

@@ -2,7 +2,7 @@
 # Secrets are NOT here: DEEPSEEK_API_KEY, SEAL_KEY and TEAM_PASS_HASH come from the environment.
 
 listen = "127.0.0.1:8787"
-allowed_origins = ["https://nexicv.github.io", "http://127.0.0.1:8000", "http://localhost:8000"]
+allowed_origins = ["https://larpd.work"]
 # Folder with SYSTEM_PROMPT.md, KNOWLEDGE.md and tools.json (the repo's assistant/ folder).
 assistant_dir = "/srv/jobex/assistant"
 # Behind Caddy the client address is the last X-Forwarded-For entry.
