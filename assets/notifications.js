@@ -29,12 +29,24 @@ const noticeStack = (() => {
   function position() {
     // Place the stack on the photo below its controls, clear of the category filters.
     host.removeAttribute('data-on-photo');
+    host.removeAttribute('data-compact');
     if (!matchMedia('(max-width:900px)').matches || state.page !== 'discover') return;
     const tools = document.querySelector('#swipeCard .field-photo-tools');
     if (!tools) return;
     const top = document.querySelector('.app-bar').getBoundingClientRect().bottom + 3;
-    const photoTop = tools.getBoundingClientRect().bottom + 8;
-    if (photoTop > top && photoTop < innerHeight - 155) {
+    const row = tools.getBoundingClientRect();
+    const photoTop = row.bottom + 8;
+    const caption = document.querySelector('#swipeCard .field-caption');
+    // On short cards the photo gap may be smaller than the three layers.
+    // Dock an icon and count between the two controls instead of covering the job.
+    if (host.dataset.kind !== 'message' && row.top >= top - 8 && caption &&
+        caption.getBoundingClientRect().top - row.bottom < 70) {
+      const start = tools.querySelector('.role-preview').getBoundingClientRect().right;
+      const end = tools.querySelector('.field-bookmark').getBoundingClientRect().left;
+      host.setAttribute('data-compact','');
+      host.style.setProperty('--stack-middle', ((start + end) / 2) + 'px');
+      host.style.setProperty('--stack-top', (row.top + window.scrollY) + 'px');
+    } else if (photoTop > top && photoTop < innerHeight - 155) {
       host.setAttribute('data-on-photo','');
       host.style.setProperty('--stack-top', (photoTop + window.scrollY) + 'px');
     }
@@ -74,6 +86,7 @@ const noticeStack = (() => {
     if (!enabled() || (state.role === 'worker' && state.page === 'matches')) pending.length = 0;
     if (state.role !== 'worker' || state.page === 'assistant' || modal.open ||
         document.body.classList.contains('ob-open') || document.hidden) return;
+    if (!host.hidden && !pending.length) position();
     for (const {jobId,kind} of pending.splice(0)) {
       const offer = job(jobId);
       if (!offer) continue;
