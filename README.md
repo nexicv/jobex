@@ -47,7 +47,7 @@ Then visit http://127.0.0.1:8000/Jobex-prototype.html. Browser storage is separa
 - A four-step introduction with categorized skills and a calendar for setting a different availability window on each day. Update these afterward under **Profile, skills & availability**.
 - A dream board showing your chosen persona, estimated budget, and progress from completed work. **Plan my shifts** opens Payday Lab, which searches compatible schedules for the fewest work hours that reach a target.
 - A shift passport in **My shifts**. Finished shifts earn a stamp, can carry a field note, and can be exported as a 960 × 1200 PNG. Each passport suggests an eligible next shift.
-- Decisions appear in the worker inbox. Opening it clears the unread dot. Disable the dot under **Notification preferences** in the account menu.
+- Worker replies share a temporary stack. Tap a single match to open its chat or tap a group to review updates. Dismissing previews leaves the inbox intact. Control reply previews and the unread dot separately under **Notification preferences**.
 - Worker shift discovery, saved shifts, preferences, and availability filters.
 - DeepSeek extraction for editable shift drafts, with manual entry and optional past-posting suggestions.
 - An editable CV builder with Classic and Skills first print layouts.
