@@ -297,8 +297,8 @@ async function handleChat(req, res) {
   if (scenario === 'weather') {
     startStream(res);
     const refusedText = locale === 'pl'
-      ? 'Mogę pomóc tylko w sprawach LARPd. Chcesz, żebym znalazł zmiany pasujące do Twojego tygodnia?'
-      : 'I can only help with LARPd. Want me to find shifts that fit your week?';
+      ? 'Moje imperium kończy się na grafiku LARPd. Podbijamy jakąś zmianę?'
+      : 'My empire ends at the LARPd time clock. Shall we conquer a shift?';
     send(res, 'refused', { text: refusedText, message: assistantText(refusedText) });
     endStream(res);
     return;

@@ -93,8 +93,12 @@ Backstage is an optional **demo** membership on its own worker page. Its concept
 ## What the demo does not do
 
 - No real employers, jobs, payments, subscriptions, payroll, taxes, insurance, identity verification or legal contracts.
-- Employer–worker chat is simulated locally by switching roles. Ask LARPd messages, submitted staffing briefs and CV notes go to the LARPd server and DeepSeek. Use sample data.
+- Employer–worker chat is simulated locally by switching roles. Larper messages, submitted staffing briefs and CV notes go to the LARPd server and DeepSeek. Use sample data.
 - No accounts, no shared data between visitors, no mobile app.
+
+## Larper
+
+Larper is the AI chat tab in both Worker and Hiring. The separate LARP tab is where the worker sees points, unlocks and story cards. Larper’s boasting is a joke and never changes the demo state.
 
 ## Glossary
 

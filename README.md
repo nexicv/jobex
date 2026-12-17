@@ -33,13 +33,13 @@ Then visit http://127.0.0.1:8000/Jobex-prototype.html. Browser storage is separa
 - Employer acceptance, local chat, agreement previews, and simulated signing.
 - Simulated completion, mutual ratings, and metrics derived from demo actions.
 
-All profiles, shifts, verification badges, commute values, and agreements are illustrative. Worker and employer chat is simulated by switching roles in the same browser. On [larpd.work](https://larpd.work), Ask LARPd sends assistant messages and submitted draft briefs or CV notes to DeepSeek via the LARPd API. Past postings used to fill shift blanks and names entered on the CV review form stay in the browser. Use sample data only.
+All profiles, shifts, verification badges, commute values, and agreements are illustrative. Worker and employer chat is simulated by switching roles in the same browser. On [larpd.work](https://larpd.work), Larper sends assistant messages and submitted draft briefs or CV notes to DeepSeek via the LARPd API. Past postings used to fill shift blanks and names entered on the CV review form stay in the browser. Use sample data only.
 
 State is stored in the browser's `localStorage` under `jobex-v1`. It is not shared with teammates or written to repository files. Use **Reset** in the header, **Reset demo** at the bottom of the page, or **Reset everything** in the LARP demo admin panel to clear all stored demo data and reload the sample state. Avoid entering personal or sensitive information.
 
 Each reload opens a blank assistant chat. Chat history retains up to 12 conversations in the current tab so you can reopen one and continue. If you reload mid-reply, reopen the chat to continue from the last completed turn.
 
-Open Ask LARPd from the Worker or Hiring navigation. Discover's Find shifts that fit button opens the same conversation. When a reply includes search results, it shows up to three links in one collapsed list.
+Open Larper from the Worker or Hiring navigation. Discover's Find shifts that fit button opens the same conversation. When a reply includes search results, it shows up to three links in one collapsed list.
 
 ## Try the main flow
 
@@ -66,7 +66,7 @@ Shift details open Google Maps with the address when supplied. Sample listings p
 
 ## Hosting
 
-GitHub Pages serves this demo from the `main` branch and the repository root (`/`). The site entry is `index.html`, which forwards to `Jobex-prototype.html`. Demo state is stored in each browser under `localStorage` (`jobex-v1`). Ask LARPd on the published site uses the proxy at `https://api.larpd.work`. For local assistant testing, use the [fake backend](assistant/dev/README.md).
+GitHub Pages serves this demo from the `main` branch and the repository root (`/`). The site entry is `index.html`, which forwards to `Jobex-prototype.html`. Demo state is stored in each browser under `localStorage` (`jobex-v1`). Larper on the published site uses the proxy at `https://api.larpd.work`. For local assistant testing, use the [fake backend](assistant/dev/README.md).
 
 ## Team workflow
 
