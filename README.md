@@ -1,16 +1,36 @@
-# LARPd
+# LARPd — Glass Edition
 
-A university prototype for short-term work matching, now branded as LARPd. The existing demo is preserved in `Jobex-prototype.html`, with HTML, CSS, JavaScript, and SVG illustrations in one file.
+A playable Warsaw shift guide. Find a shift, sign the demo agreement, play a short workplace scene, and collect a stamp in your shift passport. The HTML entry point loads local scripts, styles, and original illustrations and photographs from this checkout.
+
+## Start here
+
+Open **Jobex-prototype.html** beside the **assets** and **assistant** folders. If you downloaded the ZIP, extract the whole folder first.
+
+Select **Skip intro** to go straight to Discover. Tap **LARP it** on the barista listing. Your title changes to Vice President of Espresso and the job title stays underneath it. Select **Drop the act** to return. This is a one-card preview. Set your lasting preference with **Refine → Reality ↔ delusion**. Pay, hours, applications and agreements use the underlying listing at every setting.
+
+## Explore the interface
+
+The three cover photos on the opening screen switch between Warsaw workplaces. From the profile menu, choose **Demo controls → Replay intro** to return without resetting progress. In Discover, swipe or use the buttons to pass on a listing or send interest. When the card has keyboard focus on desktop, the left and right arrows do the same, and the up arrow opens details.
+
+Choose **Glass effects** in the account menu to switch to solid controls. System preferences for reduced transparency or increased contrast take priority where supported. Reduced motion skips the animated transitions. Browsers without backdrop blur use opaque controls.
+
+The material, icon treatments and transitions are in `assets/glass.css` and `assets/glass.js`. The app uses edge refraction on supported Chromium browsers and translucent blur on WebKit. `assets/engraving.svg` supplies the fine lines on the passport, worker ID and dream ticket. `assets/field-discover.css` controls the deck and `assets/field-edition.js` contains the workplace photos and shift-specific narration. The Motion Edition layout files are still loaded.
+
+## After Hours
+
+Open `After-Hours.html` to go straight to the journal. **Community** shows fictional examples and your own posts. **Saved** collects bookmarks. Likes, comments and point awards are local demo interactions. Each award is deducted from the sender’s balance once.
+
+Complete a demo shift, then use **Write a post**. Choose a photograph or a text-only note, preview it, and decide whether to include your employer, gross earnings or dream progress. Each shift has its own saved draft. Under **My posts** you can edit a published note or download it as a 1080 × 1350 PNG. Both formats work when the HTML file is opened offline.
 
 ## Run
 
-Open `Jobex-prototype.html` directly in a current browser. On macOS:
+Open `Jobex-prototype.html` directly in a current browser. On macOS you can also run the following command from this folder.
 
 ```sh
 open Jobex-prototype.html
 ```
 
-No dependency installation, package manager, build step, account, environment variable, database, or external API is required. There is no package manifest or lockfile. No Node.js or Python runtime is needed to use the app. The page loads its fonts (Archivo, Geist Mono and Inter) from Google Fonts; offline, it falls back to system fonts.
+The static demo needs no build or package installation. It loads Archivo, Geist Mono and Inter from Google Fonts and uses system fonts offline. The optional [Rust assistant proxy](assistant/proxy/README.md) runs separately.
 
 For a consistent local HTTP origin, optionally use Python 3 from the repository root:
 
@@ -22,9 +42,11 @@ Then visit http://127.0.0.1:8000/Jobex-prototype.html. Browser storage is separa
 
 ## Current features
 
-- Light (default) and dark themes with a blue accent and condensed display type, used across every screen. Switch with the sun/moon button in the header; the choice is remembered in this browser (key `jobex-theme`) and Reset does not change it.
-- A four-step intro on first visit: welcome, confirm your details, confirm your availability, see how many shifts fit. The demo profile is prefilled, so each step only needs a confirm. **Skip intro** closes it.
-- On screens 1000 px and wider, Discover is a full-screen deck: one large shift card with the next two stacked behind. Drag the card, use the buttons, or press ← (pass), → (I'm interested) and ↑ (details). Search, sort, the lore slider and the availability switch are under **Refine**. Narrower screens keep the earlier Discover layout for now.
+- A photo-led shift deck with bookmarks, direct previews, keyboard and swipe controls, and a breakdown of pay and progress toward your dream.
+- Light and dark themes. Open the account menu in the top right and choose **Appearance**.
+- A four-step introduction with categorized skills and a calendar for setting a different availability window on each day. Update these afterward under **Profile, skills & availability**.
+- A dream board showing your chosen persona, estimated budget, and progress from completed work. **Plan my shifts** opens Payday Lab, which searches compatible schedules for the fewest work hours that reach a target.
+- A shift passport in **My shifts**. Finished shifts earn a stamp, can carry a field note, and can be exported as a 960 × 1200 PNG. Each passport suggests an eligible next shift.
 - Notifications at the bottom right when a company accepts or declines your interest, with a button to open the chat or find similar shifts.
 - Worker shift discovery, saved shifts, preferences, and availability filters.
 - DeepSeek extraction for editable shift drafts, with manual entry and optional past-posting suggestions.
@@ -35,28 +57,26 @@ Then visit http://127.0.0.1:8000/Jobex-prototype.html. Browser storage is separa
 
 All profiles, shifts, verification badges, commute values, and agreements are illustrative. Worker and employer chat is simulated by switching roles in the same browser. On [larpd.work](https://larpd.work), Larper sends assistant messages and submitted draft briefs or CV notes to DeepSeek via the LARPd API. Past postings used to fill shift blanks and names entered on the CV review form stay in the browser. Use sample data only.
 
-State is stored in the browser's `localStorage` under `jobex-v1`. It is not shared with teammates or written to repository files. Use **Reset** in the header, **Reset demo** at the bottom of the page, or **Reset everything** in the LARP demo admin panel to clear all stored demo data and reload the sample state. Avoid entering personal or sensitive information.
+Glass Edition writes `larpd-glass-v1`, `larpd-glass-theme` and `larpd-glass-effects`. Its assistant session keys also use the `larpd-glass-` prefix. If no Glass Edition save exists, the app looks for Motion, Journal, Field or Jobex saves on the same origin, in that order. Browsers may keep separate storage for individual local files. Resetting this edition leaves the older saves in place. When returning to an expired demo schedule, **Refresh my demo week** in Discover brings open sample offers forward and adds today and tomorrow to the calendar.
 
 Each reload opens a blank assistant chat. Chat history retains up to 12 conversations in the current tab so you can reopen one and continue. If you reload mid-reply, reopen the chat to continue from the last completed turn.
 
-Open Larper from the Worker or Hiring navigation. Discover's Find shifts that fit button opens the same conversation. When a reply includes search results, it shows up to three links in one collapsed list.
+Larper is off by default for local files. When a backend is configured, open it from the Worker or Hiring navigation. Discover’s **Find my fit** button opens the same conversation. When a reply includes search results, it shows up to three links in one collapsed list.
 
 ## Try the main flow
 
-1. In **I'm looking for work**, express interest in the barista shift.
-2. Switch to **I'm hiring**, open the candidates view, and accept or decline the worker. If you stay in the worker view instead, the company answers by itself after about 5–8 seconds: it accepts when you share at least one required skill and declines otherwise.
+1. In **Worker**, express interest in the barista shift.
+2. Switch to **Hiring**, open the candidates view, and accept or decline the worker. If you stay in the worker view instead, the company answers by itself after about 5–8 seconds. It accepts when the shift still fits and you share at least one required skill. Pending replies resume if you reload or return to Worker.
 3. In chat, prepare and send the demo agreement.
 4. Switch to the worker, review the agreement, and simulate signing.
-5. Simulate completing the shift, then leave feedback from both roles.
+5. Simulate completing the shift. Play the optional on-shift scene to collect a field note, or finish immediately. From the stamp you can save the image, rate the shift, or post to the local After Hours feed.
 6. In Shift studio, extract a draft from a brief or enter it manually. Select and confirm a previous posting if you want it to fill blank fields, then review and publish the draft locally.
 
 ## Checks and limitations
 
-Import verification on 5 November 2026 used headless Google Chrome. The main flow above, shift creation, reload persistence, and a 390 px horizontal overflow check passed with no browser errors or external HTTP requests. JavaScript syntax also passed Node.js `--check`. These are import verification results, not a committed automated test suite.
+Use the steps above for a browser smoke test on desktop and phone layouts. Try the [local fake assistant](assistant/dev/README.md) for chat, confirmation cards, quiet hours and draft extraction. Run `cargo test --locked` from `assistant/proxy` to test the Rust server with simulated model responses. No API key is needed for either check.
 
-The intro, deck and notification changes were checked manually on 6 November 2026 in Chromium at 1440 × 900 over a local HTTP server: the full intro, dragging and arrow-key decisions, undo, Refine, automatic accept, employer decline and the delayed notification on switching back to the worker, with no console errors. Phone layouts of the new screens have not been designed yet.
-
-The original demo has no build, lint, or test commands. No dependency upgrades or application rewrites were made. New sample shifts use relative dates. Saved sessions keep their original dates. Use Reset to refresh expired samples after reviewing what will be cleared. The parser still recognizes a limited set of roles, phrases, and dates. Future work should agree on a small task before changing this baseline.
+Use **Reset demo** at the bottom of the page or open **Demo controls** from the account menu. Reset clears this edition’s progress and the current tab’s assistant history and team passphrase. Theme and glass preferences remain. Review the reset dialog before clearing a saved session.
 
 ## Classroom demo
 
@@ -66,8 +86,14 @@ Shift details open Google Maps with the address when supplied. Sample listings p
 
 ## Hosting
 
-GitHub Pages serves this demo from the `main` branch and the repository root (`/`). The site entry is `index.html`, which forwards to `Jobex-prototype.html`. Demo state is stored in each browser under `localStorage` (`jobex-v1`). Larper on the published site uses the proxy at `https://api.larpd.work`. For local assistant testing, use the [fake backend](assistant/dev/README.md).
+GitHub Pages serves the root of `main`. Its `index.html` forwards to `Jobex-prototype.html`. The app enables Larper automatically on https://larpd.work and calls https://api.larpd.work. Local files work without an assistant. For local testing, use the loopback URL in the [fake proxy guide](assistant/dev/README.md).
+
+The proxy reads `assistant/SYSTEM_PROMPT.md`, `assistant/KNOWLEDGE.md` and `assistant/tools.json` at startup. Deploy those files together and restart the proxy separately to pick up the updated page names and After Hours tool route. GitHub Pages only publishes the static frontend. Keep the DeepSeek key on the server.
 
 ## Team workflow
 
 Read the shared `AGENTS.md` and, for Claude, `CLAUDE.md` before work. Follow its freshness checks at the start or resumption of work and before pushing. Fetch before editing, preserve uncommitted changes, and use separate worktrees for concurrent agents. Never commit secrets or browser demo data.
+
+## Field photography
+
+This edition reuses the five generated landscape still lifes from the original journal. The art direction was a quiet Warsaw workplace with natural light, signs of recent use, and no people, portraits or hands. The subjects were a cobalt cup on a chrome espresso counter, a sound desk facing an empty stage, an empty gallery with a rust-red canvas, a burgundy jacket on a showroom rail, and a loading bay with a blue hand truck. The WebP images live in `assets/field/`. The standalone HTML uses smaller embedded copies in `assets/journal-photo-data.js` only when exporting a photograph from a file URL.

@@ -1,0 +1,14 @@
+.fs-try{margin:4px 0 0}.fs-optional{margin:6px 0 18px;font:12px/1.5 var(--mono,monospace);color:var(--soft)}
+.fs-panel{--fs-paper:#e4d7f0;--fs-ink:#352441;color:var(--ink);padding:4px}
+.fs-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-block:1px solid var(--line);font:500 11px/1.4 var(--mono,monospace);color:var(--soft)}
+.fs-label,.fs-note figcaption{font:650 10px/1.5 var(--mono,monospace);letter-spacing:.1em;text-transform:uppercase}
+.fs-panel h2{margin:25px 0 6px;font:normal clamp(38px,6vw,62px)/.99 Georgia,serif;letter-spacing:-.06em;outline:none}
+.fs-place{color:var(--soft);font-size:13px;margin:0}
+.fs-prompt{margin:23px 0;line-height:1.55;font-size:16px}
+.fs-choices{display:grid;gap:8px}
+.fs-choices button{color:var(--fs-ink);background:var(--fs-paper);border:1px solid #ac94bb;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:13px 15px;min-height:48px;font:650 15px/1.25 var(--display,sans-serif);cursor:pointer}
+.fs-choices button:hover{background:#d7c3e9}.fs-choices .icon{flex:none}
+.fs-exit{display:block;margin:10px auto 0;min-height:42px}
+.fs-note,.fp-quote{margin:16px 0 20px;padding:18px 20px;background:#e4d7f0;color:#352441;border-left:3px solid #684573}
+.fs-note blockquote,.fp-quote blockquote{margin:6px 0 0;font:italic 24px/1.15 Georgia,serif;letter-spacing:-.025em}
+.fp-quote figcaption{font:650 10px/1.5 var(--mono,monospace);text-transform:uppercase;letter-spacing:.1em}
