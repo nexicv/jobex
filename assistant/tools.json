@@ -274,7 +274,7 @@
       "type": "function",
       "function": {
         "name": "open_page",
-        "description": "Show a page of the app. Worker pages: discover, matches (Connections), shifts (My shifts), payday, profile, larp, backstage. Employer pages: overview, studio, candidates, analytics.",
+        "description": "Show a page of the app. Worker pages: discover, matches (Inbox), shifts (My shifts), payday, profile, larp, backstage, afterhours (After Hours). Employer pages: overview, studio, candidates, analytics.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -288,6 +288,7 @@
                 "profile",
                 "larp",
                 "backstage",
+                "afterhours",
                 "overview",
                 "studio",
                 "candidates",

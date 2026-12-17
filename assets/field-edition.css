@@ -1,0 +1,4 @@
+/* Field Edition. Use the same paper, ink and violet across the original workspaces. */
+:root{--bg:#18161c;--bg-deep:#100f12;--surface:#201e25;--surface-2:#29262e;--ink:#f8f4eb;--soft:#cdc8d0;--muted:#a9a2ad;--line:#46404c;--border:#39343e;--accent:#7551c6;--accent-text:#cca9ff;--tint:#30273d;--tint-line:#524264;--field-serif:Georgia,'Times New Roman',serif}
+:root[data-theme=light]{--bg:#f4f1e9;--bg-deep:#eeebe2;--surface:#fffdf6;--surface-2:#f0ede5;--ink:#211d23;--soft:#555058;--muted:#6d6670;--line:#cfc9c1;--border:#dfd9cf;--accent:#6940ae;--accent-text:#623296;--tint:#ece4f4;--tint-line:#d8c6e7}
+.social-heading h1{font-family:var(--field-serif);font-weight:400;letter-spacing:-.055em}

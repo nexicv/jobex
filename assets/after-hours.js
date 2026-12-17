@@ -1,8 +1,10 @@
 /* After Hours: local demo posts and account navigation. No external publishing. */
 const socialExamples = [
   {id:'demo-ola',name:'Ola Nowak',persona:'Associate Curator of Immaculate Vibes',title:'Gallery opening host',company:'AFTER HOURS Gallery',category:'Events',caption:'Three hours discussing art. Four hours carrying chairs. Culture is heavy.',pay:240,points:150,goal:'Leica M6',percent:18,tone:'gallery'},
+  {id:'demo-lena',name:'Lena Lis',persona:'Temporary keeper of the stage keys',title:'Event crew wanted',company:'Studio Praga',category:'Events',caption:'The last thing you hear after a show is someone winding a cable. Somehow that was my favorite part.',pay:null,points:100,goal:'',percent:0,layout:'note'},
   {id:'demo-max',name:'Max Zieliński',persona:'Chief Officer of Moving Things Around',title:'Warehouse order picker',company:'BOXDAY Fulfillment',category:'Retail',caption:'Winter arc, episode 04. The boxes do not lift themselves.',pay:272,points:100,goal:'Weekend away',percent:104,tone:'warehouse'},
-  {id:'demo-iza',name:'Iza Kowalska',persona:'Junior Vice President of Espresso',title:'Barista for a day',company:'MOKO Coffee',category:'Hospitality',caption:'First shift done. Accidentally became a morning person.',pay:null,points:100,goal:'Moleskine notebook',percent:62,tone:'coffee'}
+  {id:'demo-iza',name:'Iza Kowalska',persona:'Junior Vice President of Espresso',title:'Barista for a day',company:'MOKO Coffee',category:'Hospitality',caption:'First shift done. Accidentally became a morning person.',pay:null,points:100,goal:'Moleskine notebook',percent:62,tone:'coffee'},
+  {id:'demo-ania',name:'Ania Wilk',persona:'Director of Looking Booked',title:'Fashion showroom assistant',company:'OFFLINE Showroom',category:'Events',caption:'Hung the burgundy jacket in the window. An hour later someone came in wearing almost the same one.',pay:null,points:150,goal:'',percent:0}
 ];
 function initSocial(){
   if(!state.social||typeof state.social!=='object')state.social={};
@@ -13,7 +15,9 @@ function initSocial(){
   }
   if(!state.social.comments||typeof state.social.comments!=='object')state.social.comments={};
   if(!state.social.awards||typeof state.social.awards!=='object')state.social.awards={};
-  if(!['everyone','mine'].includes(state.social.filter))state.social.filter='everyone';
+  if(!Array.isArray(state.social.saved))state.social.saved=[];
+  if(!state.social.drafts || typeof state.social.drafts!=='object')state.social.drafts={};
+  if(!['everyone','mine','saved'].includes(state.social.filter))state.social.filter='everyone';
 }
 function renderAccountHeader(){
   const worker=document.getElementById('workerRole'),employer=document.getElementById('employerRole');
@@ -23,17 +27,28 @@ function renderAccountHeader(){
   let host=document.getElementById('accountActions');
   if(!host){host=document.createElement('div');host.id='accountActions';document.querySelector('header').appendChild(host)}
   const updates=Array.isArray(state.inbox)?state.inbox.filter(n=>!n.seen).length:0;
-  host.innerHTML=`<button class="account-inbox" aria-label="Inbox${updates?', '+updates+' new updates':''}" onclick="go('matches')">${icon('chat')}${updates?'<span class="account-dot"></span>':''}</button><button class="account-avatar" aria-label="Open profile and settings" aria-haspopup="dialog" onclick="accountMenu()">${esc(initials(state.profile.name))}</button>`;
-  host.querySelector('.account-inbox').hidden=state.role!=='worker';
+  if(!host.firstElementChild){
+    host.innerHTML=`<button class="account-inbox optical" onclick="go('matches')">${icon('chat')}<span class="account-dot" hidden></span></button><button class="account-avatar" aria-label="Open profile and settings" aria-haspopup="dialog" onclick="accountMenu()"></button>`;
+  }
+  const inbox=host.querySelector('.account-inbox');
+  inbox.hidden=state.role!=='worker';
+  inbox.setAttribute('aria-label',updates?'Inbox, '+updates+' new updates':'Inbox');
+  inbox.querySelector('.account-dot').hidden=!updates;
+  host.querySelector('.account-avatar').textContent=initials(state.profile.name);
 }
 function accountGo(page,view){modal.close();if(view)state.larp.profileView=view;go(page)}
-function accountMenu(){openModal(`<span class="eyebrow">YOUR CORNER</span><h2>${esc(state.profile.name)}</h2><p class="panel-note">${esc(activeTitle())}</p><div class="account-menu">${state.role==='worker'?`<button onclick="accountGo('profile','preferences')">${icon('user')} Profile, skills & availability</button><button onclick="accountGo('profile','achievements')">${icon('spark')} Achievements</button><button onclick="accountGo('backstage')">${icon('heart')} Backstage membership <small>${state.backstage.active?'Demo active':'Explore'}</small></button><button onclick="accountGo('payday')">${icon('chart')} Payday Lab</button>`:''}<button onclick="toggleTheme();accountMenu()">${icon('spark')} Appearance <small>${currentTheme()==='light'?'Light':'Dark'}</small></button><button onclick="notificationSettings()">${icon('chat')} Notification preferences</button><button onclick="demoSettings()">${icon('sliders')} Demo controls</button></div>`)}
+function accountMenu(){openModal(`<span class="eyebrow">YOUR CORNER</span><h2>${esc(state.profile.name)}</h2><p class="panel-note">${esc(activeTitle())}</p><div class="account-menu">${state.role==='worker'?`<button onclick="accountGo('profile','preferences')">${icon('user')} Profile, skills & availability</button><button onclick="accountGo('profile','achievements')">${icon('spark')} Achievements</button><button onclick="accountGo('backstage')">${icon('heart')} Backstage membership <small>${state.backstage.active?'Demo active':'Explore'}</small></button><button onclick="accountGo('payday')">${icon('chart')} Payday Lab</button>`:''}<button onclick="toggleTheme();accountMenu()">${icon(currentTheme()==='light'?'sun':'moon')} Appearance <small>${currentTheme()==='light'?'Light':'Dark'}</small></button><button onclick="glass.toggle();accountMenu()" aria-pressed="${glass.enabled()}" ${glass.systemSolid()?'disabled':''}>${icon('cards')} Glass effects <small>${glass.systemSolid()?'Off in system settings':glass.enabled()?'On':'Off'}</small></button><button onclick="notificationSettings()">${icon('chat')} Notification preferences</button><button onclick="demoSettings()">${icon('sliders')} Demo controls</button></div>`)}
 function notificationSettings(){openModal(`<h2>Notification preferences</h2><p>Application decisions appear in your inbox. Backstage drop previews can be switched on or off below.</p><button class="button full" role="switch" aria-checked="${state.backstage.alerts}" onclick="state.backstage.alerts=!state.backstage.alerts;persist();notificationSettings()">Backstage demo alerts: ${state.backstage.alerts?'on':'off'}</button><p class="panel-note">In-app demo only. No push messages or emails are sent.</p><button class="text-button" onclick="accountMenu()">← Back to your profile menu</button>`)}
-function demoSettings(){openModal(`<h2>Demo controls</h2><p>Try both sides of a shift, or start fresh.</p><div class="account-menu"><button onclick="modal.close();setRole('${state.role==='worker'?'employer':'worker'}')">Switch to ${state.role==='worker'?'employer':'worker'}</button><button onclick="modal.close();setRole('worker');go('larp');document.querySelector('.larp-admin').open=true;document.querySelector('.larp-admin').scrollIntoView()">Adjust LARP points</button><button onclick="resetDialog()">Reset all demo data</button></div>`)}
-function socialFilter(value){state.social.filter=value;render()}
+function demoSettings(){openModal(`<h2>Demo controls</h2><p>Try both sides of a shift, or start fresh.</p><div class="account-menu"><button onclick="modal.close();setRole('${state.role==='worker'?'employer':'worker'}')">Switch to ${state.role==='worker'?'employer':'worker'}</button><button onclick="modal.close();setRole('worker');go('larp');document.querySelector('.larp-admin').open=true;document.querySelector('.larp-admin').scrollIntoView()">Adjust LARP points</button><button onclick="modal.close();openOnboarding()">Replay intro</button><button onclick="demoNotice()">Privacy &amp; feedback</button><button onclick="resetDialog()">Reset all demo data</button></div>`)}
+function socialFilter(value){
+  if(state.social.filter===value)return;
+  state.social.filter=value;
+  render();
+  main.querySelector('.journal-post,.journal-empty')?.classList.add('filter-arrive');
+  main.querySelector('.journal-tabs [aria-pressed="true"]')?.focus({preventScroll:true});
+}
 function socialPostExists(id){return [...state.social.posts,...socialExamples].some(p=>p.id===id)}
 function socialAwardTotal(id){return Number(state.social.awards[id]?.points)||0}
-function socialAwardButton(p){const total=socialAwardTotal(p.id),own=state.social.posts.some(x=>x.id===p.id);return `<button class="chip social-award ${total?'active':''}" id="award-${esc(p.id)}" onclick="awardSocialDialog('${esc(p.id)}')" ${own?'disabled title="Awards are for other people’s posts"':''}>${icon('spark')} ${total?total+' LP awarded':'Award LARP points'}</button>`}
 function awardSocialDialog(id){const p=socialExamples.find(x=>x.id===id);if(!p)return;const previous=socialAwardTotal(id);if(previous){openModal(`<span class="eyebrow">LORE RECOGNIZES LORE</span><h2>You awarded ${previous} LARP points.</h2><p>To ${esc(p.name)} for “${esc(p.title)}”.</p><p class="panel-note">One award per post. Saved in this browser only.</p><button class="button full" onclick="modal.close()">Done</button>`);return}const balance=state.larp.points;openModal(`<span class="eyebrow">LORE RECOGNIZES LORE</span><h2>Give ${esc(p.name.split(' ')[0])} their flowers.</h2><p>Your available balance: <b>${balance.toLocaleString()} LP</b></p><form onsubmit="awardSocialPoints(event,'${esc(id)}')"><fieldset class="award-options"><legend>Choose points to send</legend>${[10,25,50,100].map((n,i)=>`<label><input type="radio" name="points" value="${n}" ${i===0&&balance>=n?'checked':''} ${balance<n?'disabled':''} required onchange="updateAwardPreview(this.value)"><span>${n} LP</span></label>`).join('')}</fieldset><p id="awardBalancePreview" role="status">${balance>=10?`Send 10 LP · ${balance-10} LP remaining`:'You need at least 10 LP to send an award.'}</p><p class="panel-note">Awards come out of your LARP points balance and may reduce your unlocked job tiers. One award per post; no self-awards. Local demo only.</p><button class="button full" style="margin-top:20px" type="submit" ${balance<10?'disabled':''}>Confirm & send points</button>${balance<10?'<button type="button" class="text-button" onclick="modal.close();go(\'larp\')">Go to LARP points →</button>':''}</form>`)}
 function updateAwardPreview(value){const n=Number(value),el=document.getElementById('awardBalancePreview');if(el)el.textContent=`Send ${n} LP · ${state.larp.points-n} LP remaining`}
 function awardSocialPoints(e,id){e.preventDefault();const p=socialExamples.find(x=>x.id===id),points=Number(new FormData(e.target).get('points'));if(!p||![10,25,50,100].includes(points)||socialAwardTotal(id))return;if(!Number.isFinite(state.larp.points)||state.larp.points<points){awardSocialDialog(id);return}state.larp.points-=points;state.social.awards[id]={points,from:state.profile.name,to:p.name,createdAt:Date.now(),debited:true};persist();render();openModal(`<div class="rating-celebration"><span class="eyebrow">APPRECIATION DELIVERED</span><div class="rating-success" aria-hidden="true">✦</div><h2>+${points} LARP points</h2><p>For ${esc(p.name)}. A strong contribution to the lore.</p><p><b>${points} LP sent · ${state.larp.points.toLocaleString()} LP remaining</b></p><p class="panel-note">Your award and updated balance are saved in this browser.</p><button class="button full" onclick="modal.close()">Back to After Hours</button></div>`)}
@@ -41,13 +56,75 @@ function toggleSocialLike(id){if(!socialPostExists(id))return;state.social.likes
 function socialLikeLabel(id){const liked=!!state.social.likes[id];return `${icon('heart')} ${liked?'Liked':'Like'} <span class="social-like-count" aria-live="polite">${liked?1:0}</span>`}
 function socialComments(id){const comments=state.social.comments[id];return Array.isArray(comments)?comments:[]}
 function socialCommentList(id){const comments=socialComments(id);return comments.length?comments.map(c=>`<div class="social-comment"><span class="avatar">${esc(initials(c.name))}</span><div><b>${esc(c.name)}</b><p>${esc(c.text)}</p></div></div>`).join(''):'<p class="panel-note">No comments yet. Start the conversation.</p>'}
-function socialEngagement(p){return `<div class="social-engagement"><button id="like-${esc(p.id)}" class="chip social-like ${state.social.likes[p.id]?'active':''}" aria-pressed="${!!state.social.likes[p.id]}" onclick="toggleSocialLike('${esc(p.id)}')">${socialLikeLabel(p.id)}</button>${socialAwardButton(p)}<button class="chip" id="comment-toggle-${esc(p.id)}" aria-expanded="false" aria-controls="comments-${esc(p.id)}" onclick="toggleSocialComments('${esc(p.id)}')">${icon('chat')} Comments <span id="comment-count-${esc(p.id)}">${socialComments(p.id).length}</span></button></div><section id="comments-${esc(p.id)}" class="social-comments" aria-label="Comments on ${esc(p.title)}" hidden><div id="comment-list-${esc(p.id)}">${socialCommentList(p.id)}</div><form class="social-comment-form" onsubmit="addSocialComment(event,'${esc(p.id)}')"><label class="input-label" for="comment-input-${esc(p.id)}">Add a comment</label><textarea id="comment-input-${esc(p.id)}" name="comment" required maxlength="500" rows="2" placeholder="What’s your take?"></textarea><div class="social-comment-footer"><small>Up to 500 characters · local demo</small><button class="button small" type="submit">Post comment</button></div><p class="social-comment-status" role="status" aria-live="polite"></p></form></section>`}
-function toggleSocialComments(id){const section=document.getElementById('comments-'+id),button=document.getElementById('comment-toggle-'+id);if(!section||!button)return;section.hidden=!section.hidden;button.setAttribute('aria-expanded',String(!section.hidden));if(!section.hidden)document.getElementById('comment-input-'+id)?.focus({preventScroll:true})}
+function socialEngagement(p) {
+  const id = esc(p.id);
+  const own = state.social.posts.some(post => post.id === p.id);
+  const liked = !!state.social.likes[p.id];
+  const awarded = socialAwardTotal(p.id);
+  return `<div class="journal-actions social-engagement">
+    <button id="like-${id}" class="social-like" data-post-id="${id}" aria-pressed="${liked}" onclick="toggleSocialLike(this.dataset.postId)">${socialLikeLabel(p.id)}</button>
+    <button id="comment-toggle-${id}" aria-expanded="false" aria-controls="comments-${id}" data-post-id="${id}" onclick="toggleSocialComments(this.dataset.postId)">${icon('chat')} Comments <span id="comment-count-${id}">${socialComments(p.id).length}</span></button>
+    ${own?'':`<button id="award-${id}" class="social-award" data-post-id="${id}" onclick="awardSocialDialog(this.dataset.postId)">${icon('spark')} ${awarded?awarded+' LP awarded':'Award LP'}</button>`}
+    <button class="journal-save" type="button" aria-pressed="${journalIsSaved(p.id)}" data-post-id="${id}" aria-label="${journalIsSaved(p.id)?'Remove saved post':'Save post'}" title="${journalIsSaved(p.id)?'Remove saved post':'Save post'}" onclick="journalToggleSave(this.dataset.postId,this)">${icon('bookmark')}</button>
+  </div><section id="comments-${id}" class="social-comments" aria-label="Comments on ${esc(p.title)}" hidden>
+    <div id="comment-list-${id}">${socialCommentList(p.id)}</div>
+    <form class="social-comment-form" data-post-id="${id}" onsubmit="addSocialComment(event,this.dataset.postId)">
+      <label class="input-label" for="comment-input-${id}">Add a comment</label><textarea id="comment-input-${id}" name="comment" required maxlength="500" rows="2"></textarea>
+      <div class="social-comment-footer"><small>500 characters max</small><button class="button small" type="submit">Post comment</button></div><p class="social-comment-status" role="status"></p>
+    </form></section>`;
+}
+function toggleSocialComments(id){const section=document.getElementById('comments-'+id),button=document.getElementById('comment-toggle-'+id);if(!section||!button)return;section.hidden=!section.hidden;button.setAttribute('aria-expanded',String(!section.hidden));if(!section.hidden){
+    const input=document.getElementById('comment-input-'+id);
+    input?.focus({preventScroll:true});
+    input?.scrollIntoView({block:'nearest',behavior:reduceMotion.matches?'instant':'smooth'});
+  }}
 function addSocialComment(e,id){e.preventDefault();if(!socialPostExists(id))return;const form=e.target,text=String(new FormData(form).get('comment')||'').trim();if(!text||text.length>500){form.querySelector('[role=status]').textContent='Write a comment between 1 and 500 characters.';return}if(!Array.isArray(state.social.comments[id]))state.social.comments[id]=[];state.social.comments[id].push({name:state.profile.name,text,createdAt:Date.now()});persist();document.getElementById('comment-list-'+id).innerHTML=socialCommentList(id);document.getElementById('comment-count-'+id).textContent=String(socialComments(id).length);form.reset();form.querySelector('[role=status]').textContent='Comment saved.';form.querySelector('textarea').focus({preventScroll:true})}
 function similarSocialJobs(category){state.filter=category;state.search='';go('discover')}
-function socialPost(p){const own=!p.id.startsWith('demo-');const percent=Number(p.percent)||0;return `<article class="social-post"><div class="social-author"><span class="avatar">${esc(initials(p.name))}</span><div><b>${esc(p.name)}</b><small>${own?'Your local post':'Fictional community post'} · ${esc(p.persona)}</small></div></div><div class="social-scene ${esc(p.tone||'gallery')}"><span class="eyebrow">CLOCKED OUT. LORE LOCKED IN.</span><h2>${esc(p.title)}</h2>${p.company?`<p>${esc(p.company)}</p>`:''}<div class="social-stats">${p.pay!==null?`<span><b>${esc(p.pay)} zł</b><small>gross earned</small></span>`:''}<span><b>${p.points===null?'Pending':esc(p.points)+' LP'}</b><small>${p.points===null?'employer rating':'shift reward'}</small></span></div>${p.goal?`<div class="social-goal"><div class="social-ring" style="--progress:${Math.min(100,Math.max(0,percent))}%" role="img" aria-label="${esc(percent)} percent toward ${esc(p.goal)}"><b>${esc(percent)}%</b></div><div><small>${percent>=100?'DREAM SURPASSED':'ONE SHIFT CLOSER'}</small><b>${esc(p.goal)}</b><small>Demo gross-pay progress</small></div></div>`:''}</div><div class="social-post-body"><p class="social-caption">${esc(p.caption)}</p>${socialEngagement(p)}<button class="text-button" onclick="similarSocialJobs('${esc(p.category)}')">Find shifts like this →</button></div></article>`}
-function afterhours(){const posts=state.social.filter==='mine'?state.social.posts:[...state.social.posts,...socialExamples];return `<section class="social-heading"><div><span class="eyebrow">AFTER HOURS / THE WORK BEHIND THE LORE</span><h1>Clock out.<br>Keep the story.</h1><p>Small wins. Questionable ambitions. Actual shifts.</p></div><button class="button" onclick="composeSocial()">${icon('plus')} Share a completed shift</button></section><div class="social-layout"><section><div class="social-filters" role="group" aria-label="Feed filter"><button class="chip ${state.social.filter==='everyone'?'active':''}" aria-pressed="${state.social.filter==='everyone'}" onclick="socialFilter('everyone')">Community demo</button><button class="chip ${state.social.filter==='mine'?'active':''}" aria-pressed="${state.social.filter==='mine'}" onclick="socialFilter('mine')">My posts · ${state.social.posts.length}</button></div>${posts.length?posts.map(socialPost).join(''):empty('Your lore starts with showing up.','Complete a shift, then share the moment here. You choose which details to include.','<button class="button" onclick="go(\'shifts\')">See my shifts</button>')}</section><aside class="social-aside"><section class="panel"><span class="eyebrow">YOUR NEXT CHAPTER</span><h2>${esc(activeTitle())}</h2><p>${completedLore().length} completed shifts.<br>${state.larp.points.toLocaleString()} LARP points.</p><button class="button light full" onclick="go('larp')">Visit your dream board →</button></section><section class="panel"><h3>A good story has boundaries.</h3><p class="panel-note">Choose whether to share earnings, employer, and dream progress. Posts, likes, and comments stay in this browser. The community examples are fictional.</p><button class="text-button" onclick="go('backstage')">Find your next backdrop ↗</button></section></aside></div>`}
-function composeSocial(id){const eligible=completedLore().filter(a=>!state.social.posts.some(p=>p.jobId===a.jobId));if(!eligible.length){openModal(`<h2>${completedLore().length?'All caught up.':'First, earn the story.'}</h2><p>${completedLore().length?'You have already shared your completed shifts.':'Complete a signed demo shift to create your first post.'}</p><button class="button full" onclick="modal.close();go('shifts')">Go to my shifts</button>`);return}const chosen=eligible.find(a=>a.jobId===id)||eligible[0];openModal(`<span class="eyebrow">AFTER HOURS / NEW POST</span><h2>What’s the story?</h2><form onsubmit="publishSocial(event)"><label class="input-label" for="socialShift">Completed shift</label><select id="socialShift" name="shift">${eligible.map(a=>`<option value="${a.jobId}" ${a.jobId===chosen.jobId?'selected':''}>${esc(job(a.jobId).title)} · ${day(job(a.jobId).date)}</option>`).join('')}</select><label class="input-label" for="socialCaption">Your caption</label><textarea id="socialCaption" name="caption" required maxlength="280" rows="3" placeholder="What happened behind the aesthetic?"></textarea><p class="panel-note">Up to 280 characters. Your name and shift title appear on the post.</p><label class="check-row"><input type="checkbox" name="pay">Show gross earnings</label><label class="check-row"><input type="checkbox" name="company">Show employer name</label><label class="check-row"><input type="checkbox" name="goal">Show dream and percentage progress</label><button class="button full" type="submit">Post to local demo feed</button><p class="panel-note">Only saved in this browser. Nothing is published to other people.</p></form>`)}
-function publishSocial(e){e.preventDefault();const f=new FormData(e.target),id=Number(f.get('shift')),a=application(id),j=job(id),caption=String(f.get('caption')||'').trim();if(!a||!j||a.status!=='completed'||!caption||caption.length>280)return;if(state.social.posts.some(p=>p.jobId===id)){toast('This shift is already in your feed.');return}const g=larpGoals[state.larp.goal]||larpGoals[0],target=g.price*(g.currency==='USD'?state.larp.usdRate:1);state.social.posts.unshift({id:'shift-'+id,jobId:id,name:state.profile.name,persona:activeTitle(),title:j.title,category:j.category,company:f.has('company')?j.company:'',caption,pay:f.has('pay')?Number(earnings(j)):null,points:a.employerRating?Number(a.larpEarned)||0:null,goal:f.has('goal')?g.name:'',percent:f.has('goal')?Math.round(completedGross()/target*1000)/10:0,tone:j.category==='Hospitality'?'coffee':j.category==='Retail'?'warehouse':'gallery'});state.social.filter='mine';persist();modal.close();go('afterhours');toast('Your shift story is saved in After Hours.')}
+function socialPost(p,preview=false,lead=false) {
+  const completed = application(p.jobId);
+  const points = completed?.employerRating ? completed.larpEarned : p.points;
+  const percent = Number(p.percent) || 0;
+  const photo = fieldPhoto({title:p.title,category:p.category});
+  const note = p.layout==='note';
+  const own = completed && state.social.posts.some(post=>post.id===p.id);
+  const caption = String(p.caption || '');
+  const titleId = 'post-title-'+esc(p.id);
+  return `<article class="journal-post social-post${lead?' journal-lead':''}${note?' journal-note':''}${preview?' journal-preview':''}" ${preview?'':`aria-labelledby="${titleId}"`}>
+    <div class="journal-spread">
+      ${note?'':`<div class="journal-photo"><img src="${esc(photo)}" alt="" loading="${lead||preview?'eager':'lazy'}" width="1320" height="880"></div>`}
+      <div class="journal-story">
+        <p class="journal-shift">${esc(p.title)}${p.company?` <span> / </span> ${esc(p.company)}`:''}</p>
+        <h2 class="social-caption journal-caption${caption.length>125?' journal-long-caption':''}" ${preview?'':`id="${titleId}"`}>${esc(caption)}</h2>
+        <div class="journal-byline"><div class="journal-initial" aria-hidden="true">${esc(initials(p.name))}</div><div><b>${esc(p.name)}</b>${p.persona?`<small>${esc(p.persona)}</small>`:''}</div></div>
+        <div class="journal-facts social-stats">
+          ${p.pay!=null?`<span><b>${esc(p.pay)} zł</b> gross</span>`:''}
+          <span>${points==null?'Shift reward pending':`<b>${esc(points)} LP</b> earned`}</span>
+          ${p.goal?`<span class="journal-goal"><i style="--progress:${Math.max(0,Math.min(100,percent))}%" aria-hidden="true"></i><b>${esc(percent)}%</b> of ${esc(p.goal)}</span>`:''}
+        </div>
+      </div>
+    </div>
+    ${preview?'':`<div class="journal-response">${socialEngagement(p)}
+      <div class="journal-links">
+      ${own?`<button class="journal-similar" data-job-id="${esc(p.jobId)}" onclick="journalEdit(Number(this.dataset.jobId))">Edit post</button>
+      <button class="journal-similar" data-job-id="${esc(p.jobId)}" onclick="journalExportPost(Number(this.dataset.jobId))">Save image</button>`:''}
+      <button class="journal-similar" type="button" data-category="${esc(p.category)}" onclick="similarSocialJobs(this.dataset.category)">Find similar shifts ${icon('arrow')}</button>
+      </div></div>`}
+  </article>`;
+}
+function afterhours() {
+  const all=[...state.social.posts,...socialExamples];
+  const filter=state.social.filter;
+  const posts=filter==='mine'?state.social.posts:filter==='saved'?all.filter(p=>journalIsSaved(p.id)):all;
+  const filters=[['everyone','Community'],['mine','My posts'],['saved','Saved']];
+  return `<section class="journal" aria-label="After Hours">
+    <div class="journal-head"><div><h1>After <em>Hours.</em></h1><p>Field notes from the end of a shift.</p></div>
+      <button class="journal-write" onclick="composeSocial()">${icon('plus')} Write a post</button></div>
+    <div class="journal-nav"><div class="journal-tabs" role="group" aria-label="Feed filter">${filters.map(([id,label])=>`<button aria-pressed="${filter===id}" onclick="socialFilter('${id}')">${label}</button>`).join('')}</div>
+      <span class="journal-count">${posts.length} ${posts.length===1?'post':'posts'}</span></div>
+    ${posts.length?posts.map((post,i)=>socialPost(post,false,i===0)).join(''):`<div class="journal-empty"><h2>${filter==='saved'?'No saved posts yet.':'Your first field note.'}</h2><p>${filter==='saved'?'Use the bookmark on a post to keep it here.':'Write about a completed shift to add it to your journal.'}</p>
+      <button class="button light" onclick="${filter==='saved'?"socialFilter('everyone')":"go('shifts')"}">${filter==='saved'?'Browse the community':'View my shifts'}</button></div>`}
+    <p class="journal-local">Local demo · Community examples are fictional. Your posts and activity stay in this browser.</p>
+  </section>`;
+}
 const shareBeforeSocial=shareShift;
-shareShift=function(id){shareBeforeSocial(id);if(id&&application(id)?.status==='completed'){const button=document.createElement('button');button.className='button full';button.style.marginTop='10px';button.textContent='Post to After Hours →';button.onclick=()=>composeSocial(id);modal.appendChild(button)}};
+shareShift=function(id){shareBeforeSocial(id);if(state.role==='worker'&&id&&application(id)?.status==='completed'){const button=document.createElement('button');button.className='button full';button.style.marginTop='10px';button.textContent='Post to After Hours →';button.onclick=()=>composeSocial(id);modal.appendChild(button)}};

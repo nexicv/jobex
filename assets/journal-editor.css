@@ -1,0 +1,10 @@
+dialog:has(.jc-editor),dialog:has(.jc-preview){width:min(590px,calc(100vw - 24px));max-height:92dvh;background:var(--surface)}
+.jc-editor h2,.jc-preview>h2{font:400 clamp(34px,6vw,48px)/1.05 Georgia,serif;letter-spacing:-.055em;margin:8px 0 22px}
+.jc-editor form{min-width:0}.jc-imprint,.jc-count,.jc-private{font:11px/1.5 var(--mono);color:var(--soft)}.jc-imprint{text-transform:uppercase;letter-spacing:.14em}
+.jc-editor textarea{resize:vertical;min-height:84px;max-height:280px}.jc-editor input[type=radio],.jc-editor input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);margin:0}
+.jc-count,.jc-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}.jc-count{margin-top:5px}.jc-count small{font-size:11px}.jc-editor fieldset{margin:18px 0;padding:0;border:0}
+.jc-editor legend{font-weight:650;font-size:13px;margin:0 0 8px}.jc-format,.jc-include{display:flex;gap:8px;flex-wrap:wrap}
+.jc-format label,.jc-checkbox{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:13px;cursor:pointer}
+.jc-format label{padding:7px 14px;border:1px solid var(--line);border-radius:100px}.jc-format label:has(:checked){background:var(--tint);border-color:var(--accent-text)}
+.jc-include{column-gap:18px}.jc-actions .button{flex:1}.jc-preview .journal-post{max-width:100%;margin:12px 0}.jc-private{margin:14px 0}.jc-preview .journal-post img{max-height:270px;object-fit:cover}
+@media(max-width:500px){.jc-editor textarea,.jc-editor select{font-size:16px}.jc-actions .button{padding-inline:8px}}
