@@ -428,7 +428,7 @@ function demoNotice(){
     <h3>On this device</h3>
     <p>Browser storage keeps your demo profile, preferences, activity and theme between visits. This tab can keep up to 12 assistant conversations and a team passphrase if entered. Reset clears demo progress and this tab’s assistant data. The theme and other tabs remain. Close other tabs and clear site data on shared devices.</p>
     <h3>When you use AI</h3>
-    <p>On the live site, Ask LARPd sends messages, conversation context and relevant demo records returned by its tools through our Oracle Cloud server to DeepSeek. AI drafting sends the shift brief or CV notes you submit. Use manual entry to skip AI drafting. Reset cannot recall data already sent.</p>
+    <p>On the live site, Larper sends messages, conversation context and relevant demo records returned by its tools through our Oracle Cloud server to DeepSeek. AI drafting sends the shift brief or CV notes you submit. Use manual entry to skip AI drafting. Reset cannot recall data already sent.</p>
     <h3>Connections and cookies</h3>
     <p>The demo uses browser storage without advertising cookies or analytics. GitHub Pages serves the site. Google Fonts loads typefaces. Google Maps receives the destination when you open directions. These services can receive your IP address. The API uses IP addresses to limit requests and can log a coded identifier, tool names, usage, timing and errors. Provider retention policies apply.</p>
     <h3>Questions or feedback?</h3>
@@ -608,7 +608,7 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
   var MAX_USER_CHARS = 2000;
   var MAX_RESULT_CHARS = 6000;
   var RESULT_BUDGET = MAX_RESULT_CHARS - 80;
-  var OFFLINE_TEXT = 'The assistant is offline right now. Everything else in the demo still works.';
+  var OFFLINE_TEXT = 'Larper is offline right now. Everything else in the demo still works.';
 
   var TOOLS = {
     get_app_overview: { confirm: false, role: 'any', label: 'Checking where you are in the app', required: [], props: {} },
@@ -807,7 +807,7 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
 
     var head = el('div', 'assistant-head');
     var title = el('h1', 'assistant-title', { id: 'assistantTitle' });
-    title.textContent = 'Ask LARPd';
+    title.textContent = 'Larper';
     var headActions = el('div', 'assistant-head-actions');
     var newChat = el('button', 'assistant-icon-btn', { type: 'button' });
     newChat.textContent = 'New chat';
@@ -831,7 +831,7 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
     body.appendChild(live);
 
     var form = el('form', 'assistant-compose');
-    var input = el('textarea', 'assistant-input', { id: 'assistantInput', rows: '2', 'aria-label': 'Your question for LARPd', maxlength: String(MAX_USER_CHARS), placeholder: 'Ask about shifts, pay or your plan…' });
+    var input = el('textarea', 'assistant-input', { id: 'assistantInput', rows: '2', 'aria-label': 'Your question for Larper', maxlength: String(MAX_USER_CHARS), placeholder: 'Give Larper a mission…' });
     var send = el('button', 'assistant-send', { type: 'submit' });
     send.textContent = 'Send';
     var stop = el('button', 'assistant-stop', { type: 'button' });
@@ -910,7 +910,7 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
     refs.log.textContent = '';
     if (!S.log.length) {
       var empty = el('p', 'assistant-empty');
-      empty.textContent = state.role === 'employer' ? 'Get help drafting a shift or reviewing candidates.' : 'Find shifts, compare pay, or check an application.';
+      empty.textContent = state.role === 'employer' ? 'I promoted myself to Head of Hiring. You still get the final say. Who do we need?' : 'I put my lunch break on LinkedIn as a sabbatical. Give me your schedule and I’ll find us a shift.';
       refs.log.appendChild(empty);
       var starters = el('div', 'assistant-starters');
       var tasks = state.role === 'employer' ?
@@ -1931,7 +1931,7 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
 
   function applyClosed(data) {
     var reopen = Date.parse(data && data.reopens_at ? data.reopens_at : '');
-    if (!isFinite(reopen)) { appendNotice(data && data.text ? data.text : 'The assistant is resting right now.', ''); return; }
+    if (!isFinite(reopen)) { appendNotice(data && data.text ? data.text : 'Larper is off the clock right now.', ''); return; }
     closedInfo = {
       reopen: reopen,
       proxyNow: data.now ? Date.parse(data.now) : Date.now(),
@@ -1958,7 +1958,7 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
       refs.closed.textContent = 'The assistant should be back any moment.';
       return;
     }
-    var text = 'The assistant is resting. Try again at ' + two(reopening.getHours()) + ':' + two(reopening.getMinutes()) + ' your time (' +
+    var text = 'Larper is off the clock. Try again at ' + two(reopening.getHours()) + ':' + two(reopening.getMinutes()) + ' your time (' +
       two(reopening.getUTCHours()) + ':' + two(reopening.getUTCMinutes()) + ' UTC), in ' + waitText(remain) + '.';
     refs.closed.textContent = text;
   }
@@ -1992,8 +1992,8 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
     if (!refs.input) return;
     refs.input.disabled = !on;
     refs.send.disabled = !on;
-    if (on) { refs.input.placeholder = 'Ask about shifts, pay or your plan…'; }
-    else { refs.input.placeholder = 'The assistant is resting.'; }
+    if (on) { refs.input.placeholder = 'Give Larper a mission…'; }
+    else { refs.input.placeholder = 'Larper is off the clock.'; }
   }
 
   async function checkStatus() {
@@ -2097,8 +2097,8 @@ if(state.jobs.length && state.jobs.every(j=>j.date<dayOffset(0)))document.getEle
     };
     loadStore();
     document.documentElement.classList.add('assistant-on');
-    menus.worker.push(['assistant', 'chat', 'Ask LARPd']);
-    menus.employer.push(['assistant', 'chat', 'Ask LARPd']);
+    menus.worker.push(['assistant', 'chat', 'Larper']);
+    menus.employer.push(['assistant', 'chat', 'Larper']);
     buildUi();
     paintHistory();
     renderLog();
